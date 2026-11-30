@@ -1,249 +1,437 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-precios="ocultos" data-porcentajes="visibles">
+<!--
+  INTERRUPTORES (en la etiqueta <html> de arriba):
+  · data-precios="ocultos"      → los precios de los planes pasan a "Pide presupuesto".
+  · data-porcentajes="ocultos"  → los "hasta X %" pasan a "Precio reducido".
+  Datos de contacto (teléfono, WhatsApp, correo): se rellenan en script.js → CONFIG.
+-->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CGA Finanz · Asesoría fiscal, laboral y contable en Fernán Núñez</title>
-<meta name="description" content="Asesoría en Fernán Núñez para autónomos y pymes: fiscal, laboral, contable e imagen digital para tu negocio. Colaboración, Gestión, Asesoramiento.">
-<link rel="canonical" href="https://cga-finanz.puntozerosl.es/">
+<title>CGA Finanz · Ahorra en tus facturas y haz crecer tu negocio en Córdoba</title>
+<meta name="description" content="CGA Finanz, en Fernán Núñez (Córdoba), ayuda a autónomos, pymes, comunidades de vecinos y particulares a pagar menos y crecer más: hasta un 40 % de ahorro en facturas, servicios a coste inferior y diseño e imagen para tu negocio.">
+<!-- BORRADOR: quitar el noindex cuando estén los datos reales y el dominio definitivo -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://cgafinanz.es/">
+<meta name="theme-color" content="#1C4041">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="CGA Finanz · Paga menos. Crece más.">
+<meta property="og:description" content="Ahorro en tus facturas, servicios a coste inferior y diseño para tu negocio. Colaboración · Gestión · Asesoramiento.">
+<meta property="og:url" content="https://cgafinanz.es/">
+<meta property="og:image" content="https://cgafinanz.es/img/cga-finanz-logo.png">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="./fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "CGA Finanz",
+  "slogan": "Colaboración · Gestión · Asesoramiento",
+  "description": "Ahorro en facturas, servicios a coste inferior y diseño e imagen para autónomos, pymes, comunidades de vecinos y particulares.",
+  "url": "https://cgafinanz.es/",
+  "logo": "https://cgafinanz.es/img/cga-finanz-logo.png",
+  "telephone": "+34 646 81 85 54",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle La Feria, 25, Bajo",
+    "postalCode": "14520",
+    "addressLocality": "Fernán Núñez",
+    "addressRegion": "Córdoba",
+    "addressCountry": "ES"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "09:30", "closes": "13:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "17:00", "closes": "19:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:30", "closes": "13:30" }
+  ],
+  "areaServed": { "@type": "AdministrativeArea", "name": "Córdoba" }
+}
+</script>
+<!-- [PENDIENTE] añadir "email" al JSON-LD cuando exista el correo -->
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <clipPath id="clipW"><rect x="0" y="-20" width="240" height="116"/></clipPath>
-  <clipPath id="clipI"><rect x="0" y="0" width="100" height="90"/></clipPath>
-  <symbol id="W" viewBox="0 0 236 100">
-    <g fill="none" stroke="currentColor" stroke-width="10">
-      <path d="M56.2 34.7 A30 33 0 1 0 56.2 81.3"/>
-      <path d="M135.3 34.7 A33 33 0 1 0 145 58 V64"/>
-      <line x1="150" y1="60" x2="114" y2="60"/>
-      <polyline points="164,104 195,32.5 226,104" clip-path="url(#clipW)" stroke-linejoin="miter" stroke-miterlimit="10"/>
-    </g>
-    <polygon points="195,76 203,96 187,96" fill="#C4553A"/>
-  </symbol>
-  <symbol id="CGthin" viewBox="0 0 160 100">
-    <g fill="none" stroke="currentColor" stroke-width="4">
-      <path d="M56.2 34.7 A30 33 0 1 0 56.2 81.3"/>
-      <path d="M135.3 34.7 A33 33 0 1 0 145 58 V64"/>
-      <line x1="148" y1="60" x2="116" y2="60"/>
-    </g>
-  </symbol>
+<!-- ===== Símbolos SVG ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Logo oficial (img/cga-finanz-logo.svg) con las letras en currentColor -->
+    <symbol id="logo" viewBox="0 0 1100 530">
+      <path d="M283.8,305.8 A144.0,144.0 0 1 1 283.8,102.2" fill="none" stroke="currentColor" stroke-width="48"/>
+      <path d="M644.8,82.6 A168,168 0 1 0 686.8,175.0 L516,175 L516,223 L636.6,223.0 A120,120 0 1 1 609.2,114.7 Z" fill="currentColor"/>
+      <path d="M902,14 L1082,369 L1028.2,369 L902,120.1 L775.8,369 L722,369 Z" fill="currentColor"/>
+      <path d="M856,369 L944,369 L900,279 Z" fill="#E5812F"/>
+      <path d="M92,427 L92,513 M88.5,430.5 L136,430.5 M88.5,470.0 L130,470.0 M256,427 L256,513 M384,513 L384,426 M384,427 L450,513 M450,514 L450,427 M568,513 L608.0,427 M608.0,427 L648,513 M581.2,484.62 L634.8,484.62 M762,513 L762,426 M762,427 L834,513 M834,514 L834,427 M955,430.5 L1021,430.5 M1020,430.5 L956,509.5 M954,509.5 L1022,509.5" fill="none" stroke="currentColor" stroke-width="7"/>
+    </symbol>
+    <symbol id="tri" viewBox="0 0 88 90"><path d="M0,90 L88,90 L44,0 Z"/></symbol>
 
-  <symbol id="logo" viewBox="0 0 300 150">
-    <use href="#W" x="10.0" y="0" width="280.0" height="118.6"/>
-    <text x="13.0" y="145" font-family="Montserrat" font-weight="300" font-size="19" textLength="274.0" lengthAdjust="spacing" fill="currentColor">FINANZ</text>
-  </symbol>
-  <symbol id="iso" viewBox="0 0 100 100"><polyline points="16,104 50,12 84,104" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#clipI)"/><polygon points="50,62 59,90 41,90" fill="#C4553A"/></symbol>
-</defs></svg>
+    <!-- Iconos de línea (24×24) -->
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0L5 7zM19 7l-3 7a3.5 3.5 0 0 0 6 0l-3-7z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8.5 11h0M12 11h0M15.5 11h0M8.5 14.5h0M12 14.5h0M15.5 14.5h0M8.5 18h0M12 18h3.5"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol>
+    <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10.5v3a1 1 0 0 0 1 1h3l6 4.5v-14L7 9.5H4a1 1 0 0 0-1 1z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M3 22h12M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18M4 9h10"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16a3 3 0 0 1 6 0M14 10h4M14 14h3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/><path d="M15 8h5v5"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2.5 13h19"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.3a2 2 0 0 0 2-1.5L21.5 8H6.2"/></symbol>
+    <symbol id="i-grow" viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 6.5 7 5.5z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.8 21.2l4.6-1.2A9.2 9.2 0 1 0 12 2.8z"/><path d="M9 8.2c.3-.4.9-.4 1.1 0l.8 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.3 1.6 2.3 2.9 2.9l.5-.5c.2-.2.5-.3.8-.2l1.6.8c.4.2.4.8 0 1.1l-.7.6c-.5.4-1.2.5-1.8.3-2.4-.9-4.2-2.7-5.1-5.1-.2-.6-.1-1.3.3-1.8z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </defs>
+</svg>
+
+<!-- BORRADOR: quitar esta franja al publicar la versión definitiva -->
+<div class="borrador" role="note">Borrador de trabajo · Lo marcado como <span class="pend">PENDIENTE</span> falta por confirmar</div>
 
 <header class="nav" id="nav">
-  <a href="#inicio" class="nav-logo" aria-label="CGA Finanz, inicio"><svg viewBox="0 0 300 150"><use href="#logo"/></svg></a>
-  <nav class="nav-links" aria-label="Principal">
-    <a href="#servicios">Servicios</a>
-    <a href="#imagen">Imagen digital</a>
-    <a href="#calendario">Calendario</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
-  <a href="#contacto" class="btn btn-ghost nav-cta">Pedir cita</a>
+  <div class="wrap nav-in">
+    <a href="#inicio" class="nav-logo" aria-label="CGA Finanz, ir al inicio"><svg viewBox="0 0 1100 530"><use href="#logo"/></svg></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">
+      <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span>Menú</span>
+    </button>
+    <nav class="nav-menu" id="navMenu" aria-label="Principal">
+      <a href="#que-hacemos">Qué hacemos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#diseno">Diseño</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#colabora">Colabora</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#contacto" class="btn btn-dark nav-cta" data-tel><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Llámanos</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-  <!-- HERO -->
+
+  <!-- ===== 1. PORTADA ===== -->
   <section class="hero" id="inicio">
-    <div class="hero-grain" aria-hidden="true"></div>
-    <svg class="hero-mark" viewBox="0 0 100 100" aria-hidden="true">
-      <polyline points="6,96 50,8 94,96" fill="none" stroke="currentColor" stroke-width=".25"/>
-      <polyline points="16,96 50,28 84,96" fill="none" stroke="currentColor" stroke-width=".18"/>
-      <polygon class="hero-tri" points="50,64 61,86 39,86"/>
+    <svg class="hero-a" viewBox="700 0 400 380" aria-hidden="true">
+      <path d="M902,14 L1082,369 L1028.2,369 L902,120.1 L775.8,369 L722,369 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path class="hero-tri" d="M856,369 L944,369 L900,279 Z"/>
     </svg>
-    <div class="hero-inner">
-      <p class="eyebrow reveal">Asesoría · Fernán Núñez, Córdoba</p>
-      <h1 class="reveal">Tu negocio,<br>en manos <em>expertas</em>.</h1>
-      <p class="lead reveal">Fiscal, laboral y contable para autónomos y pymes. Con trato cercano, plazos cumplidos y alguien que te coge el teléfono.</p>
-      <div class="hero-ctas reveal">
-        <a href="#contacto" class="btn btn-gold">Pedir cita</a>
-        <a href="#servicios" class="btn btn-line">Ver servicios</a>
+    <div class="wrap hero-in">
+      <p class="eyebrow light">Fernán Núñez · Córdoba</p>
+      <h1>Paga menos por lo que ya usas. <em>Crece</em> con lo que te falta.</h1>
+      <p class="lead light">Tú te ocupas de tu negocio. Nosotros, de lo demás: conseguimos mejores condiciones con tus proveedores y te damos los servicios que te faltan, a coste inferior.</p>
+      <div class="ctas">
+        <a href="#contacto" class="btn btn-accent btn-lg" data-tel><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Llámanos</a>
+        <a href="#contacto" class="btn btn-line-light btn-lg" data-wa><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
       </div>
-    </div>
-    <div class="hero-foot">
-      <span><b>C</b>olaboración</span><span class="sep"></span><span><b>G</b>estión</span><span class="sep"></span><span><b>A</b>sesoramiento</span>
+      <p class="lema" aria-label="Colaboración, Gestión y Asesoramiento">
+        <span><b>C</b>olaboración</span><svg class="tri" aria-hidden="true"><use href="#tri"/></svg><span><b>G</b>estión</span><svg class="tri" aria-hidden="true"><use href="#tri"/></svg><span><b>A</b>sesoramiento</span>
+      </p>
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Fiscal</span><i></i><span>Laboral</span><i></i><span>Contable</span><i></i><span>Autónomos</span><i></i><span>Sociedades</span><i></i><span>Imagen digital</span><i></i>
-      <span>Fiscal</span><i></i><span>Laboral</span><i></i><span>Contable</span><i></i><span>Autónomos</span><i></i><span>Sociedades</span><i></i><span>Imagen digital</span><i></i>
-    </div>
-  </div>
-
-  <!-- MANIFIESTO -->
-  <section class="manifesto">
+  <!-- ===== 2. QUÉ HACEMOS ===== -->
+  <section class="sec" id="que-hacemos">
     <div class="wrap">
-      <p class="eyebrow dark reveal">Nuestro nombre es nuestra forma de trabajar</p>
-      <div class="pillars">
-        <article class="pillar reveal">
-          <span class="letter">C</span>
-          <h3>Colaboración</h3>
-          <p>Trabajamos contigo, no solo para ti. Entendemos tu negocio antes de tocar un solo papel.</p>
+      <div class="head">
+        <p class="eyebrow"><svg class="tri" aria-hidden="true"><use href="#tri"/></svg>Qué hacemos</p>
+        <h2>Ahorrar y crecer, con alguien de confianza que se ocupa de todo.</h2>
+        <p class="lead">Trabajamos con autónomos, pymes, comunidades de vecinos y particulares. Negociamos por ti con los proveedores y ponemos a tu alcance los servicios que tu negocio necesita.</p>
+      </div>
+      <div class="pilares">
+        <article class="pilar">
+          <span class="pilar-ico"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></span>
+          <h3>Ahorro</h3>
+          <p>Revisamos lo que ya pagas en luz, comunicaciones, alarmas o seguros y conseguimos mejores condiciones. Hasta un 40 % menos, según los servicios que contrates.</p>
+          <a class="link" href="#servicios">Ver cómo ahorrar</a>
         </article>
-        <article class="pillar reveal">
-          <span class="letter">G</span>
-          <h3>Gestión</h3>
-          <p>Impuestos, nóminas, contratos y cuentas al día. Tú no te preocupas de plazos: de eso nos encargamos.</p>
+        <article class="pilar">
+          <span class="pilar-ico"><svg class="ico" aria-hidden="true"><use href="#i-brief"/></svg></span>
+          <h3>Servicios</h3>
+          <p>Contabilidad, asesoramiento legal, mantenimiento, personal y más, con profesionales de confianza y a un coste inferior al habitual.</p>
+          <a class="link" href="#servicios">Ver servicios</a>
         </article>
-        <article class="pillar reveal">
-          <span class="letter">A</span>
-          <h3>Asesoramiento</h3>
-          <p>Te decimos qué te conviene antes de que pase, no después. Para pagar lo justo y decidir con datos.</p>
+        <article class="pilar">
+          <span class="pilar-ico"><svg class="ico" aria-hidden="true"><use href="#i-grow"/></svg></span>
+          <h3>Diseño e imagen</h3>
+          <p>Logo, web, redes y vídeo para que tu negocio se vea como lo que es y llegue a más gente.</p>
+          <a class="link" href="#diseno">Ver planes de diseño</a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- SERVICIOS -->
-  <section class="services" id="servicios">
+  <!-- ===== 3. SERVICIOS ===== -->
+  <section class="sec sec-alt" id="servicios">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow reveal">Servicios</p>
-        <h2 class="reveal">Todo lo que tu empresa<br>necesita, <em>en un solo sitio</em>.</h2>
+      <div class="head">
+        <p class="eyebrow"><svg class="tri" aria-hidden="true"><use href="#tri"/></svg>Servicios</p>
+        <h2>Lo que ya usas, más barato. Lo que te falta, a tu alcance.</h2>
       </div>
-      <div class="svc-grid">
-        <article class="svc reveal"><span class="num">01</span><h3>Fiscal</h3><p>IVA, IRPF, Sociedades y Renta. Declaraciones trimestrales y anuales presentadas a tiempo y bien revisadas.</p></article>
-        <article class="svc reveal"><span class="num">02</span><h3>Laboral</h3><p>Nóminas, seguros sociales, contratos, altas y bajas. Todo según tu convenio y sin sustos.</p></article>
-        <article class="svc reveal"><span class="num">03</span><h3>Contable</h3><p>Contabilidad al día, cierre del ejercicio y cuentas anuales. Sabrás cómo va tu negocio en cada momento.</p></article>
-        <article class="svc reveal"><span class="num">04</span><h3>Autónomos</h3><p>Alta, cuota, gastos deducibles y modelos trimestrales. Pensado para quien empieza y para quien ya rueda.</p></article>
-        <article class="svc reveal"><span class="num">05</span><h3>Sociedades</h3><p>Constitución, obligaciones mercantiles y planificación fiscal para que la empresa crezca ordenada.</p></article>
-        <article class="svc svc-feat reveal"><span class="num">06</span><h3>Imagen digital</h3><p>Nuevo. Logo, tarjetas, web y ficha de Google para tu negocio, desde la misma asesoría que ya conoces.</p><a href="#imagen" class="link">Descúbrelo →</a></article>
+
+      <h3 class="grupo">Gratis para ti</h3>
+      <div class="cards">
+        <article class="card">
+          <div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></span><span class="badge">Gratis</span></div>
+          <h4>Reducción de costes</h4>
+          <p>Ahorra en facturas que ya pagas: luz, comunicaciones, alarmas, seguros… El ahorro depende de cuántos servicios contrates.</p>
+          <p class="pct"><small>hasta</small> 40 %</p><p class="pct-alt">Ahorro en tus facturas</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="badge">Gratis</span></div>
+          <h4>Asesoramiento legal</h4>
+          <p>Consultas con un equipo de abogados y, si necesitas contratar el bufete, a un coste reducido.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></span><span class="badge">Gratis</span></div>
+          <h4>Proveedores</h4>
+          <p>Mayoristas con precios negociados, para el pequeño comercio y para empresas.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><span class="badge">Gratis</span></div>
+          <h4>Búsqueda de personal</h4>
+          <p>Encuentra a quien necesitas a través de nuestro registro de profesionales.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg></span><span class="badge">Gratis</span></div>
+          <h4>Diagnóstico de imagen</h4>
+          <p>Revisamos tus redes sociales y la comunicación de tu empresa, y te proponemos cómo actualizar tu logo.</p>
+        </article>
+      </div>
+
+      <h3 class="grupo">A coste inferior</h3>
+      <div class="cards">
+        <article class="card"><div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg></span></div><h4>Contabilidad</h4><p>Tu contabilidad al día, por menos.</p><p class="pct"><small>hasta</small> 40 %</p><p class="pct-alt">Precio reducido</p></article>
+        <article class="card"><div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg></span></div><h4>Diseño gráfico</h4><p>Logo, papelería, flyers y todo lo que tu marca necesite.</p><p class="pct"><small>hasta</small> 40 %</p><p class="pct-alt">Precio reducido</p></article>
+        <article class="card"><div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-mega"/></svg></span></div><h4>Marketing</h4><p>Web y marketing digital para que te encuentren.</p><p class="pct"><small>hasta</small> 30–40 %</p><p class="pct-alt">Precio reducido</p></article>
+        <article class="card"><div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg></span></div><h4>Mantenimiento</h4><p>Para comunidades: jardinería, limpieza, piscinas, obras, electricidad…</p><p class="pct"><small>hasta</small> 25 %</p><p class="pct-alt">Precio reducido</p></article>
+        <article class="card"><div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></div><h4>Seguridad en la red</h4><p>Protección frente a robo de claves o de identidad, suplantación y phishing.</p><p class="pct"><small>hasta</small> 20 %</p><p class="pct-alt">Precio reducido</p></article>
+        <article class="card"><div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-fuel"/></svg></span></div><h4>Transporte</h4><p>Descuento en combustible con tarjeta.</p><p class="pct"><small>hasta</small> 20 %</p><p class="pct-alt">Precio reducido</p></article>
+        <article class="card"><div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-id"/></svg></span></div><h4>Contratación de personal</h4><p>Altas y trámites de tus trabajadores.</p><p class="pct"><small>hasta</small> 20 %</p><p class="pct-alt">Precio reducido</p></article>
+        <article class="card"><div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span></div><h4>Proyección y planificación</h4><p>Planifica el futuro de tu negocio con números.</p><p class="pct"><small>hasta</small> 20 %</p><p class="pct-alt">Precio reducido</p></article>
+        <article class="card"><div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-brief"/></svg></span></div><h4>Laboral, mercantil, civil y fiscal</h4><p>Todas las áreas que tu empresa necesita cubrir.</p><p class="pct"><small>hasta</small> 20 %</p><p class="pct-alt">Precio reducido</p></article>
+        <article class="card"><div class="card-top"><span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg></span></div><h4>Venta online</h4><p>Vende tus productos en la web de CGA.</p><p class="pct pct-txt">Precio a negociar</p><p class="pct-alt">Precio a negociar</p></article>
+      </div>
+      <p class="nota">Los porcentajes son descuentos máximos orientativos: tu ahorro depende de lo que contrates.</p>
+      <div class="distribuidor">
+        <svg class="tri" aria-hidden="true"><use href="#tri"/></svg>
+        <p>Somos <b>distribuidores oficiales de Digi y de Execom</b>.</p>
       </div>
     </div>
   </section>
 
-  <!-- ESCAPARATE IMAGEN -->
-  <section class="showcase" id="imagen">
+  <!-- ===== 4. DISEÑO E IMAGEN ===== -->
+  <section class="sec" id="diseno">
     <div class="wrap">
-      <div class="section-head light">
-        <p class="eyebrow reveal">Nuevo servicio · Escaparate</p>
-        <h2 class="reveal">Tu negocio también<br><em>entra por los ojos</em>.</h2>
-        <p class="lead reveal">Te llevamos las cuentas y ahora también la imagen. Logo, tarjetas, web y presencia en Google, hechos con el mismo cuidado.</p>
+      <div class="head">
+        <p class="eyebrow"><svg class="tri" aria-hidden="true"><use href="#tri"/></svg>Diseño e imagen</p>
+        <h2>Tu negocio también entra por los ojos.</h2>
+        <p class="lead">Planes cerrados para renovar tu imagen, de un logo y unas redes al día a una marca completa con web y app.</p>
       </div>
 
-      <div class="show-grid">
-        <figure class="tile tile-logo reveal">
-          <div class="tile-stage">
-            <div class="mock-logo">
-              <span class="mock-mark"></span>
-              <span class="mock-name">Panadería<br><em>La Espiga</em></span>
-            </div>
-          </div>
-          <figcaption><b>Identidad</b>Logo, colores y tipografías propias.</figcaption>
-        </figure>
-
-        <figure class="tile tile-card reveal">
-          <div class="tile-stage">
-            <div class="mock-card back"><span>Taller Ruiz</span><small>Mecánica · Chapa · Pintura</small></div>
-            <div class="mock-card front"><span class="dot"></span>Taller<br>Ruiz</div>
-          </div>
-          <figcaption><b>Papelería</b>Tarjetas, sellos y cartelería.</figcaption>
-        </figure>
-
-        <figure class="tile tile-web reveal">
-          <div class="tile-stage">
-            <div class="mock-browser">
-              <div class="mb-bar"><i></i><i></i><i></i></div>
-              <div class="mb-hero"><span></span><span class="short"></span><span class="btnx"></span></div>
-              <div class="mb-cols"><i></i><i></i><i></i></div>
-            </div>
-            <div class="mock-phone"><div class="mp-hero"></div><i></i><i></i><i class="short"></i></div>
-          </div>
-          <figcaption><b>Web</b>Rápida, adaptada al móvil y con WhatsApp.</figcaption>
-        </figure>
-
-        <figure class="tile tile-maps reveal">
-          <div class="tile-stage">
-            <div class="mock-listing">
-              <div class="ml-ph"></div>
-              <b>Tu negocio</b>
-              <span class="stars">★★★★★</span>
-              <small>Abierto · Fernán Núñez</small>
-              <div class="ml-btns"><i>Llamar</i><i>Ruta</i><i>Web</i></div>
-            </div>
-          </div>
-          <figcaption><b>Google</b>Ficha completa para que te encuentren.</figcaption>
-        </figure>
+      <div class="planes">
+        <article class="plan">
+          <h3>Inicial</h3>
+          <p class="precio">450 €</p><p class="precio-alt">Pide presupuesto</p>
+          <ul class="lista">
+            <li>Logo o rediseño, con entrega básica y presentación</li>
+            <li>1 flyer</li>
+            <li>Vídeo corporativo básico de 20–30 s</li>
+            <li>Renovación de redes: portada, foto de perfil e historias destacadas</li>
+          </ul>
+          <a href="#contacto" class="btn btn-line">Lo quiero</a>
+        </article>
+        <article class="plan">
+          <h3>Básico</h3>
+          <p class="precio">800 €</p><p class="precio-alt">Pide presupuesto</p>
+          <ul class="lista">
+            <li>Logo con manual sencillo</li>
+            <li>2 flyers</li>
+            <li>Web sencilla</li>
+            <li>Vídeo corporativo</li>
+          </ul>
+          <a href="#contacto" class="btn btn-line">Lo quiero</a>
+        </article>
+        <article class="plan">
+          <h3>Medio</h3>
+          <p class="precio">1.200 €</p><p class="precio-alt">Pide presupuesto</p>
+          <ul class="lista">
+            <li>Logo con manual corporativo básico y papelería</li>
+            <li>3 flyers</li>
+            <li>Web básica con galería y formulario</li>
+            <li>Animación del logo</li>
+            <li>Vídeo corporativo</li>
+            <li>Renovación de redes</li>
+          </ul>
+          <a href="#contacto" class="btn btn-line">Lo quiero</a>
+        </article>
+        <article class="plan">
+          <h3>Completo</h3>
+          <p class="precio">2.500 €</p><p class="precio-alt">Pide presupuesto</p>
+          <ul class="lista">
+            <li>Todo lo del plan Medio</li>
+            <li>Web de hasta 5 apartados</li>
+            <li>2 vídeos corporativos</li>
+            <li>Paquete gráfico para TV</li>
+          </ul>
+          <a href="#contacto" class="btn btn-line">Lo quiero</a>
+        </article>
+        <article class="plan plan-dark">
+          <h3>Full</h3>
+          <p class="precio">5.500 €</p><p class="precio-alt">Pide presupuesto</p>
+          <ul class="lista">
+            <li>Manual corporativo completo con aplicaciones</li>
+            <li>5 flyers</li>
+            <li>Web a convenir, hasta 10 apartados</li>
+            <li>App móvil básica</li>
+            <li>Animación del logo</li>
+            <li>2 vídeos corporativos y paquete para TV</li>
+            <li>Renovación de redes</li>
+          </ul>
+          <a href="#contacto" class="btn btn-accent">Lo quiero</a>
+        </article>
       </div>
-      <p class="show-note reveal">Ejemplos ilustrativos. Pregúntanos por los packs para clientes de la asesoría.</p>
-    </div>
-  </section>
+      <p class="nota precio-nota"><span class="pend">PENDIENTE: confirmar si los precios llevan el IVA incluido, y si se publican</span></p>
 
-  <!-- CALENDARIO -->
-  <section class="calendar" id="calendario">
-    <div class="wrap cal-wrap">
-      <div class="section-head">
-        <p class="eyebrow dark reveal">Calendario fiscal</p>
-        <h2 class="reveal">Las fechas que<br><em>no se te escapan</em>.</h2>
-        <p class="lead dark reveal">Nosotros las llevamos por ti. Pero por si te lo preguntas, esto es lo que viene.</p>
-      </div>
-      <ol class="cal-list">
-        <li class="reveal"><time>20 ene</time><div><b>4.º trimestre</b><span>IVA (303), retenciones (111, 115) y pago fraccionado (130)</span></div></li>
-        <li class="reveal"><time>fin ene</time><div><b>Resúmenes anuales</b><span>IVA (390) y retenciones (190, 180)</span></div></li>
-        <li class="reveal"><time>febrero</time><div><b>Operaciones con terceros</b><span>Declaración anual (347)</span></div></li>
-        <li class="reveal"><time>20 abr</time><div><b>1.er trimestre</b><span>IVA, retenciones y pagos fraccionados</span></div></li>
-        <li class="reveal"><time>abr – jun</time><div><b>Campaña de la Renta</b><span>Declaración del IRPF</span></div></li>
+      <h3 class="grupo">Así trabajamos tu imagen</h3>
+      <ol class="pasos-diseno">
+        <li><b>Nos conocemos</b><span>Te contactamos nosotros o vienes directamente a la oficina.</span></li>
+        <li><b>Confidencialidad</b><span>Firmamos un acuerdo para proteger tus datos y los nuestros.</span></li>
+        <li><b>Propuestas</b><span>Estudiamos tu imagen actual y preparamos opciones.</span></li>
+        <li><b>Te la presentamos</b><span>En persona, en nuestra oficina.</span></li>
+        <li><b>OK y contrato</b><span>Firmas y te quedas con tu copia.</span></li>
+        <li><b>Implementación</b><span>Logo, paleta de colores y todo lo acordado.</span></li>
+        <li><b>Web, si la necesitas</b><span>Contratamos el dominio y la damos de alta.</span></li>
+        <li><b>Pago</b><span>Pago único, salvo otro acuerdo, y un mantenimiento anual de coste reducido.</span></li>
       </ol>
     </div>
   </section>
 
-  <!-- PROCESO -->
-  <section class="process">
+  <!-- ===== 5. CÓMO FUNCIONA ===== -->
+  <section class="sec sec-dark" id="como-funciona">
     <div class="wrap">
-      <div class="section-head light">
-        <p class="eyebrow reveal">Cómo trabajamos</p>
-        <h2 class="reveal">Empezar es <em>muy sencillo</em>.</h2>
+      <div class="head">
+        <p class="eyebrow light"><svg class="tri" aria-hidden="true"><use href="#tri"/></svg>Cómo funciona</p>
+        <h2>Ahorrar con nosotros es así de sencillo.</h2>
       </div>
-      <div class="steps">
-        <div class="step reveal"><span>I</span><h3>Nos conocemos</h3><p>Una primera reunión, sin compromiso, para ver tu situación.</p></div>
-        <div class="step reveal"><span>II</span><h3>Te proponemos</h3><p>Un plan a tu medida con un precio claro, sin letra pequeña.</p></div>
-        <div class="step reveal"><span>III</span><h3>Nos encargamos</h3><p>Tú a lo tuyo. Te avisamos de lo importante y del resto nos ocupamos.</p></div>
+      <ol class="pasos">
+        <li><span class="paso-n">1</span><h3>Contacto</h3><p>Te llamamos nosotros, o nos escribes tú.</p></li>
+        <li><span class="paso-n">2</span><h3>Análisis</h3><p>Estudiamos lo que pagas y lo que necesitas.</p></li>
+        <li><span class="paso-n">3</span><h3>Propuesta</h3><p>Te preparamos una propuesta a tu medida, con tu descuento.</p></li>
+        <li><span class="paso-n">4</span><h3>Gestión</h3><p>Lo contratamos con el proveedor y tramitamos todo, facturas incluidas.</p></li>
+      </ol>
+      <p class="nota light">¿Eres una empresa que ofrece servicios? Contrátanos como proveedor y buscamos nosotros los clientes que necesitas.</p>
+    </div>
+  </section>
+
+  <!-- ===== 6. COLABORA ===== -->
+  <section class="sec sec-alt" id="colabora">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow"><svg class="tri" aria-hidden="true"><use href="#tri"/></svg>Colabora con nosotros</p>
+        <h2>Tus clientes ya confían en ti. Dales más.</h2>
+        <p class="lead">Si tienes una asesoría, una gestoría, un bufete de abogados o administras fincas, ofrece a tus clientes ahorro y servicios con CGA y gana un ingreso extra.</p>
+        <ul class="lista lista-grande">
+          <li><b>Contrato de colaboración de un año</b>, que se renueva si ese año se ha contratado algún servicio.</li>
+          <li><b>Presentas nuestros servicios</b> a tus clientes y nos pasas a los interesados. Del servicio nos encargamos nosotros.</li>
+          <li><b>Cobras una comisión</b> por lo que se contrate gracias a ti.</li>
+          <li><b>Cada uno mantiene</b> su nombre, su imagen y sus clientes.</li>
+        </ul>
+      </div>
+      <form class="form" data-form="colabora" novalidate>
+        <h3>Pide información</h3>
+        <label>Nombre<input name="nombre" autocomplete="name" required></label>
+        <label>Despacho o empresa<input name="entidad" autocomplete="organization" required></label>
+        <label>Tipo
+          <select name="tipo" required>
+            <option value="">Elige una opción</option>
+            <option>Asesoría</option><option>Gestoría</option><option>Bufete de abogados</option><option>Administración de fincas</option><option>Otro</option>
+          </select>
+        </label>
+        <div class="form-2">
+          <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required></label>
+          <label>Correo<input name="correo" type="email" autocomplete="email"></label>
+        </div>
+        <label>Mensaje <small>(opcional)</small><textarea name="mensaje" rows="3"></textarea></label>
+        <label class="check"><input type="checkbox" name="privacidad" required> He leído y acepto la <a href="./legal.html#privacidad">política de privacidad</a>.</label>
+        <button class="btn btn-dark" type="submit">Quiero colaborar</button>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== 7. CONTACTO ===== -->
+  <section class="sec" id="contacto">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow"><svg class="tri" aria-hidden="true"><use href="#tri"/></svg>Contacto</p>
+        <h2>Cuéntanos qué pagas y qué necesitas.</h2>
+        <p class="lead">Llámanos, escríbenos o pásate por la oficina. Colaboración, Gestión y Asesoramiento: eso es CGA.</p>
+      </div>
+      <div class="contacto">
+        <div>
+          <dl class="datos">
+            <div><dt><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Te atiende</dt><dd>Martín</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Teléfono</dt><dd data-txt="telefono"><a href="tel:+34646818554">646 81 85 54</a></dd></div>
+            <div><dt><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</dt><dd data-txt="whatsapp"><a href="https://wa.me/34646818554" target="_blank" rel="noopener">646 81 85 54</a></dd></div>
+            <div><dt><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Correo</dt><dd data-txt="email"><span class="pend">PENDIENTE: correo</span></dd></div>
+            <div><dt><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Dirección</dt><dd>Calle La Feria, 25, Bajo<br>14520 Fernán Núñez (Córdoba)</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Horario</dt><dd>Lunes a jueves: 9:30–13:30 y 17:00–19:30<br>Viernes: 9:30–13:30</dd></div>
+          </dl>
+          <!-- Enlace a Google Maps en lugar de un mapa incrustado: así la web no carga cookies de terceros -->
+          <a class="mapa-link" href="https://www.google.com/maps/search/?api=1&amp;query=CGA+Finanz%2C+Calle+La+Feria+25%2C+14520+Fern%C3%A1n+N%C3%BA%C3%B1ez" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span><b>Cómo llegar</b>Abrir en Google Maps</span>
+          </a>
+        </div>
+        <form class="form" data-form="contacto" novalidate>
+          <h3>Escríbenos</h3>
+          <label>Nombre<input name="nombre" autocomplete="name" required></label>
+          <div class="form-2">
+            <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required></label>
+            <label>Correo <small>(opcional)</small><input name="correo" type="email" autocomplete="email"></label>
+          </div>
+          <label>Me interesa
+            <select name="interes" required>
+              <option value="">Elige una opción</option>
+              <option>Ahorrar en mis facturas</option><option>Servicios a coste inferior</option><option>Diseño e imagen</option><option>Otra cosa</option>
+            </select>
+          </label>
+          <label>Mensaje <small>(opcional)</small><textarea name="mensaje" rows="4"></textarea></label>
+          <label class="check"><input type="checkbox" name="privacidad" required> He leído y acepto la <a href="./legal.html#privacidad">política de privacidad</a>.</label>
+          <button class="btn btn-dark" type="submit">Enviar</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
 
-  <!-- CONTACTO -->
-  <section class="contact" id="contacto">
-    <div class="wrap contact-grid">
-      <div>
-        <p class="eyebrow dark reveal">Contacto</p>
-        <h2 class="reveal">Hablemos de<br><em>tu negocio</em>.</h2>
-        <p class="lead dark reveal">Pásate por la oficina o escríbenos. Te respondemos el mismo día.</p>
-        <div class="contact-ctas reveal">
-          <a class="btn btn-dark" href="https://wa.me/34000000000" rel="noopener">WhatsApp</a>
-          <a class="btn btn-line-dark" href="tel:+34000000000">Llamar</a>
-        </div>
-      </div>
-      <dl class="contact-data reveal">
-        <div><dt>Dirección</dt><dd>[Calle y número]<br>14520 Fernán Núñez, Córdoba</dd></div>
-        <div><dt>Teléfono</dt><dd>[Teléfono]</dd></div>
-        <div><dt>Correo</dt><dd>[correo@cgafinanz.es]</dd></div>
-        <div><dt>Horario</dt><dd>[Lunes a viernes · horario]</dd></div>
-      </dl>
-    </div>
-  </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap foot-grid">
-    <svg class="foot-logo" viewBox="0 0 300 150" aria-label="CGA Finanz"><use href="#logo"/></svg>
-    <p>Colaboración · Gestión · Asesoramiento</p>
-    <p class="small">© <span id="y">2026</span> CGA Finanz · Fernán Núñez</p>
+<!-- ===== 8. PIE ===== -->
+<footer class="pie">
+  <div class="wrap pie-in">
+    <svg class="pie-logo" viewBox="0 0 1100 530" role="img" aria-label="CGA Finanz"><use href="#logo"/></svg>
+    <p class="pie-lema">Colaboración · Gestión · Asesoramiento</p>
+    <nav class="pie-links" aria-label="Legal">
+      <a href="./legal.html#aviso-legal">Aviso legal</a>
+      <a href="./legal.html#privacidad">Privacidad</a>
+      <a href="./legal.html#cookies">Cookies</a>
+    </nav>
+    <p class="pie-redes"><span class="pend">PENDIENTE: enlaces a redes sociales</span></p>
+    <p class="pie-copy">© <span id="y">2026</span> CGA Finanz</p>
   </div>
 </footer>
+
+<a href="#contacto" class="wa-flot" data-wa aria-label="Escríbenos por WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <script src="./script.js"></script>
 </body>
