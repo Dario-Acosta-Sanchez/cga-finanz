@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El armario</title>
+<meta name="description" content="Un burro de ropa que gira solo al entrar: toca una prenda para ir a su sección.">
+<meta name="theme-color" content="#18181a">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2318181a'/%3E%3Cpath d='M32 14a5 5 0 1 1 5 5c-3 0-5 2-5 5v2l20 14H12l20-14' fill='none' stroke='%23e8e4dd' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="cabecera">
+  <a class="marca" href="#arriba">El armario</a>
+  <nav class="indice" aria-label="Secciones">
+    <a href="#abrigos">Abrigos</a>
+    <a href="#chaquetas">Chaquetas</a>
+    <a href="#sudaderas">Sudaderas</a>
+    <a href="#camisas">Camisas</a>
+    <a href="#camisetas">Camisetas</a>
+    <a href="#pantalones">Pantalones</a>
+    <a href="#vestidos">Vestidos</a>
+    <a href="#calzado">Calzado</a>
+    <a href="#accesorios">Accesorios</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="escena" id="arriba" aria-label="Burro de ropa">
+  <div class="escena__fijo">
+    <div class="escena__lienzo">
+      <img class="escena__respaldo" src="frames/1280/071.webp" alt="" width="1280" height="720">
+      <canvas class="escena__canvas" width="1920" height="1080" aria-hidden="true"></canvas>
+      <svg class="prendas" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-label="Prendas del burro">
+        <defs>
+          <mask id="foco" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="720">
+            <rect width="1280" height="720" fill="#fff"/>
+            <polygon id="foco-hueco" points="" fill="#000"/>
+          </mask>
+        </defs>
+        <rect class="prendas__sombra" width="1280" height="720" mask="url(#foco)"/>
+        <a class="prenda" href="#abrigos" aria-label="Parka acolchada: ver abrigos" data-nombre="Parka acolchada" data-seccion="Ver abrigos" data-x="455" data-y="146"><polygon points="437,152 472,150 500,185 497,410 510,430 508,453 425,453 410,420 404,390 410,190"/></a>
+        <a class="prenda" href="#chaquetas" aria-label="Americana azul marino: ver chaquetas" data-nombre="Americana azul marino" data-seccion="Ver chaquetas" data-x="520" data-y="160"><polygon points="512,165 540,165 550,195 549,410 540,428 507,425 488,403 492,220 502,180"/></a>
+        <a class="prenda" href="#chaquetas" aria-label="Chaqueta de lana: ver chaquetas" data-nombre="Chaqueta de lana" data-seccion="Ver chaquetas" data-x="563" data-y="166"><polygon points="557,170 572,172 569,410 562,420 551,410 551,195"/></a>
+        <a class="prenda" href="#sudaderas" aria-label="Sudadera con capucha: ver sudaderas" data-nombre="Sudadera con capucha" data-seccion="Ver sudaderas" data-x="605" data-y="162"><polygon points="590,170 620,165 640,190 635,225 627,232 625,390 615,403 573,408 569,375 575,215"/></a>
+        <a class="prenda" href="#camisas" aria-label="Sobrecamisa camel: ver camisas" data-nombre="Sobrecamisa camel" data-seccion="Ver camisas" data-x="650" data-y="157"><polygon points="652,160 665,162 672,195 667,393 655,398 629,395 627,255 635,185"/></a>
+        <a class="prenda" href="#camisas" aria-label="Camisa Oxford azul: ver camisas" data-nombre="Camisa Oxford azul" data-seccion="Ver camisas" data-x="692" data-y="158"><polygon points="680,165 700,160 710,185 714,280 708,410 692,418 657,413 669,295 670,190"/></a>
+        <a class="prenda" href="#camisetas" aria-label="Camiseta blanca: ver camisetas" data-nombre="Camiseta blanca" data-seccion="Ver camisetas" data-x="735" data-y="170"><polygon points="735,172 748,177 753,250 750,413 720,413 722,265 712,250 720,210"/></a>
+        <a class="prenda" href="#pantalones" aria-label="Pantalón de pinzas: ver pantalones" data-nombre="Pantalón de pinzas" data-seccion="Ver pantalones" data-x="777" data-y="196"><polygon points="768,200 788,200 795,255 796,470 785,476 762,473 756,255"/></a>
+        <a class="prenda" href="#pantalones" aria-label="Vaquero recto: ver pantalones" data-nombre="Vaquero recto" data-seccion="Ver pantalones" data-x="812" data-y="203"><polygon points="798,207 822,205 830,230 829,375 810,378 797,370 796,230"/></a>
+        <a class="prenda" href="#vestidos" aria-label="Vestido lencero: ver vestidos" data-nombre="Vestido lencero" data-seccion="Ver vestidos" data-x="852" data-y="158"><polygon points="840,165 857,157 866,195 870,280 878,430 883,540 830,538 821,520 830,330 832,230 834,190"/></a>
+        <a class="prenda" href="#calzado" aria-label="Zapatillas de piel: ver calzado" data-nombre="Zapatillas de piel" data-seccion="Ver calzado" data-x="512" data-y="550"><polygon points="478,553 552,551 557,600 468,600"/></a>
+        <a class="prenda" href="#accesorios" aria-label="Caja de accesorios: ver accesorios" data-nombre="Caja de accesorios" data-seccion="Ver accesorios" data-x="786" data-y="522"><polygon points="727,525 846,525 846,603 727,603"/></a>
+      </svg>
+      <div class="puntos" aria-hidden="true">
+        <span class="punto" style="--x:455;--y:300;--d:0.0s"></span>
+        <span class="punto" style="--x:518;--y:290;--d:0.2s"></span>
+        <span class="punto" style="--x:561;--y:300;--d:0.4s"></span>
+        <span class="punto" style="--x:602;--y:290;--d:0.6s"></span>
+        <span class="punto" style="--x:648;--y:280;--d:0.8s"></span>
+        <span class="punto" style="--x:690;--y:290;--d:1.0s"></span>
+        <span class="punto" style="--x:735;--y:300;--d:1.2s"></span>
+        <span class="punto" style="--x:776;--y:340;--d:1.4s"></span>
+        <span class="punto" style="--x:813;--y:290;--d:1.6s"></span>
+        <span class="punto" style="--x:852;--y:400;--d:1.8s"></span>
+        <span class="punto" style="--x:512;--y:576;--d:2.0s"></span>
+        <span class="punto" style="--x:786;--y:565;--d:2.2s"></span>
+      </div>
+      <div class="etiqueta" id="etiqueta" aria-hidden="true">
+        <span class="etiqueta__nombre"></span>
+        <span class="etiqueta__seccion"></span>
+      </div>
+    </div>
+    <div class="escena__intro">
+      <h1 class="escena__titulo">El armario</h1>
+      <div class="carga" aria-hidden="true"><span></span></div>
+    </div>
+    <p class="escena__pista">Toca una prenda o baja para ver las secciones.</p>
+  </div>
+</section>
+
+<div class="coleccion">
+  <section class="seccion" id="abrigos" aria-labelledby="t-abrigos">
+    <figure class="seccion__foto"><img src="img/abrigos.webp" alt="Parka acolchada verde oliva con capucha" width="408" height="972" loading="lazy" decoding="async"></figure>
+    <div class="seccion__texto">
+      <h2 id="t-abrigos">Abrigos</h2>
+      <p class="seccion__desc">Para el frío de verdad: parkas acolchadas, paños largos y trencas que duran años.</p>
+      <ul class="piezas">
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/abrigos-1.webp" alt="Parka acolchada con capucha" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Parka acolchada con capucha</span>
+          <span class="pieza__detalle">Relleno ligero, capucha desmontable</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: oliva, marino y negro"><i style="--c:#5d6150" title="oliva"></i><i style="--c:#232a3a" title="marino"></i><i style="--c:#1d1e20" title="negro"></i></span><span class="pieza__precio">149 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/abrigos-2.webp" alt="Abrigo largo de paño" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Abrigo largo de paño</span>
+          <span class="pieza__detalle">Lana virgen, solapa de muesca</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: marino y camel"><i style="--c:#232a3a" title="marino"></i><i style="--c:#a07a55" title="camel"></i></span><span class="pieza__precio">189 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/abrigos-3.webp" alt="Trenca de lana" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Trenca de lana</span>
+          <span class="pieza__detalle">Botones de asta y capucha</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: gris y marino"><i style="--c:#8d8f92" title="gris"></i><i style="--c:#232a3a" title="marino"></i></span><span class="pieza__precio">169 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/abrigos-4.webp" alt="Chaquetón marinero" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Chaquetón marinero</span>
+          <span class="pieza__detalle">Doble botonadura, paño grueso</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: marino"><i style="--c:#232a3a" title="marino"></i></span><span class="pieza__precio">175 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/abrigos-5.webp" alt="Plumífero ligero" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Plumífero ligero</span>
+          <span class="pieza__detalle">Se pliega en su propia bolsa</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: crudo, negro y oliva"><i style="--c:#e6dfd1" title="crudo"></i><i style="--c:#1d1e20" title="negro"></i><i style="--c:#5d6150" title="oliva"></i></span><span class="pieza__precio">99 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/abrigos-6.webp" alt="Gabardina clásica" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Gabardina clásica</span>
+          <span class="pieza__detalle">Algodón impermeable, cinturón</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: arena y negro"><i style="--c:#c9b596" title="arena"></i><i style="--c:#1d1e20" title="negro"></i></span><span class="pieza__precio">159 €</span></span>
+        </li>
+      </ul>
+      <a class="volver" href="#arriba">Volver al armario</a>
+    </div>
+  </section>
+
+  <section class="seccion" id="chaquetas" aria-labelledby="t-chaquetas">
+    <figure class="seccion__foto"><img src="img/chaquetas.webp" alt="Americana y chaqueta en azul marino" width="336" height="855" loading="lazy" decoding="async"></figure>
+    <div class="seccion__texto">
+      <h2 id="t-chaquetas">Chaquetas</h2>
+      <p class="seccion__desc">Americanas y chaquetas que van encima de casi todo, con vaquero o con pinzas.</p>
+      <ul class="piezas">
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/chaquetas-1.webp" alt="Americana azul marino" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Americana azul marino</span>
+          <span class="pieza__detalle">Lana fría, dos botones</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: marino y gris oscuro"><i style="--c:#232a3a" title="marino"></i><i style="--c:#4a4c50" title="gris oscuro"></i></span><span class="pieza__precio">129 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/chaquetas-2.webp" alt="Chaqueta de lana" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Chaqueta de lana</span>
+          <span class="pieza__detalle">Cuello de solapa, forrada</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: marrón y marino"><i style="--c:#6a4b34" title="marrón"></i><i style="--c:#232a3a" title="marino"></i></span><span class="pieza__precio">109 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/chaquetas-3.webp" alt="Cazadora de ante" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Cazadora de ante</span>
+          <span class="pieza__detalle">Piel de ante, cremallera metálica</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: tabaco y arena"><i style="--c:#7a5434" title="tabaco"></i><i style="--c:#c9b596" title="arena"></i></span><span class="pieza__precio">139 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/chaquetas-4.webp" alt="Cazadora vaquera" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Cazadora vaquera</span>
+          <span class="pieza__detalle">Denim lavado a la piedra</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: vaquero y vaquero claro"><i style="--c:#3c5577" title="vaquero"></i><i style="--c:#7f9ab8" title="vaquero claro"></i></span><span class="pieza__precio">69 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/chaquetas-5.webp" alt="Sobrechaqueta acolchada" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Sobrechaqueta acolchada</span>
+          <span class="pieza__detalle">Ligera, para entretiempo</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: marrón y oliva"><i style="--c:#6a4b34" title="marrón"></i><i style="--c:#5d6150" title="oliva"></i></span><span class="pieza__precio">89 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/chaquetas-6.webp" alt="Bomber de nailon" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Bomber de nailon</span>
+          <span class="pieza__detalle">Puños y cintura de canalé</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: teja y negro"><i style="--c:#a65a3e" title="teja"></i><i style="--c:#1d1e20" title="negro"></i></span><span class="pieza__precio">79 €</span></span>
+        </li>
+      </ul>
+      <a class="volver" href="#arriba">Volver al armario</a>
+    </div>
+  </section>
+
+  <section class="seccion" id="sudaderas" aria-labelledby="t-sudaderas">
+    <figure class="seccion__foto"><img src="img/sudaderas.webp" alt="Sudadera gris con capucha" width="270" height="786" loading="lazy" decoding="async"></figure>
+    <div class="seccion__texto">
+      <h2 id="t-sudaderas">Sudaderas</h2>
+      <p class="seccion__desc">Algodón grueso y cardado por dentro, con capucha, cremallera o cuello redondo.</p>
+      <ul class="piezas">
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/sudaderas-1.webp" alt="Sudadera con capucha" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Sudadera con capucha</span>
+          <span class="pieza__detalle">Algodón cardado de 400 g</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: gris, negro y crudo"><i style="--c:#8d8f92" title="gris"></i><i style="--c:#1d1e20" title="negro"></i><i style="--c:#e6dfd1" title="crudo"></i></span><span class="pieza__precio">59 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/sudaderas-2.webp" alt="Sudadera de cuello redondo" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Sudadera de cuello redondo</span>
+          <span class="pieza__detalle">Corte recto, puños de canalé</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: teja, gris y marino"><i style="--c:#a65a3e" title="teja"></i><i style="--c:#8d8f92" title="gris"></i><i style="--c:#232a3a" title="marino"></i></span><span class="pieza__precio">49 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/sudaderas-3.webp" alt="Sudadera con cremallera" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Sudadera con cremallera</span>
+          <span class="pieza__detalle">Bolsillos laterales</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: arena y gris oscuro"><i style="--c:#c9b596" title="arena"></i><i style="--c:#4a4c50" title="gris oscuro"></i></span><span class="pieza__precio">65 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/sudaderas-4.webp" alt="Sudadera de medio cuello" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Sudadera de medio cuello</span>
+          <span class="pieza__detalle">Cremallera corta, felpa</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: crudo y marrón"><i style="--c:#e6dfd1" title="crudo"></i><i style="--c:#6a4b34" title="marrón"></i></span><span class="pieza__precio">62 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/sudaderas-5.webp" alt="Jersey de punto grueso" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Jersey de punto grueso</span>
+          <span class="pieza__detalle">Lana merino</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: marrón, crudo y verde botella"><i style="--c:#6a4b34" title="marrón"></i><i style="--c:#e6dfd1" title="crudo"></i><i style="--c:#2f4a3c" title="verde botella"></i></span><span class="pieza__precio">79 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/sudaderas-6.webp" alt="Cárdigan de punto" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Cárdigan de punto</span>
+          <span class="pieza__detalle">Botones de nácar</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: mostaza y gris perla"><i style="--c:#b9913c" title="mostaza"></i><i style="--c:#c4c2bd" title="gris perla"></i></span><span class="pieza__precio">72 €</span></span>
+        </li>
+      </ul>
+      <a class="volver" href="#arriba">Volver al armario</a>
+    </div>
+  </section>
+
+  <section class="seccion" id="camisas" aria-labelledby="t-camisas">
+    <figure class="seccion__foto"><img src="img/camisas.webp" alt="Sobrecamisa camel y camisa Oxford azul" width="312" height="840" loading="lazy" decoding="async"></figure>
+    <div class="seccion__texto">
+      <h2 id="t-camisas">Camisas</h2>
+      <p class="seccion__desc">Oxford de toda la vida, sobrecamisas para entretiempo y lino para el verano.</p>
+      <ul class="piezas">
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/camisas-1.webp" alt="Camisa Oxford" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Camisa Oxford</span>
+          <span class="pieza__detalle">Cuello abotonado</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: azul cielo, blanco y rosa palo"><i style="--c:#9db3d4" title="azul cielo"></i><i style="--c:#f2f0ec" title="blanco"></i><i style="--c:#d8b4aa" title="rosa palo"></i></span><span class="pieza__precio">45 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/camisas-2.webp" alt="Sobrecamisa de franela" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Sobrecamisa de franela</span>
+          <span class="pieza__detalle">Dos bolsillos de plastrón</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: camel y oliva"><i style="--c:#a07a55" title="camel"></i><i style="--c:#5d6150" title="oliva"></i></span><span class="pieza__precio">69 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/camisas-3.webp" alt="Camisa de lino" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Camisa de lino</span>
+          <span class="pieza__detalle">Lino lavado, manga larga</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: blanco y arena"><i style="--c:#f2f0ec" title="blanco"></i><i style="--c:#c9b596" title="arena"></i></span><span class="pieza__precio">49 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/camisas-4.webp" alt="Camisa de rayas" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Camisa de rayas</span>
+          <span class="pieza__detalle">Popelín de algodón</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: azul y blanco"><i style="--c:#41608f" title="azul"></i><i style="--c:#f2f0ec" title="blanco"></i></span><span class="pieza__precio">45 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/camisas-5.webp" alt="Camisa vaquera" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Camisa vaquera</span>
+          <span class="pieza__detalle">Denim ligero, botones de presión</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: vaquero y vaquero claro"><i style="--c:#3c5577" title="vaquero"></i><i style="--c:#7f9ab8" title="vaquero claro"></i></span><span class="pieza__precio">55 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/camisas-6.webp" alt="Camisa de cuadros" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Camisa de cuadros</span>
+          <span class="pieza__detalle">Franela cepillada</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: burdeos y verde botella"><i style="--c:#5e2630" title="burdeos"></i><i style="--c:#2f4a3c" title="verde botella"></i></span><span class="pieza__precio">52 €</span></span>
+        </li>
+      </ul>
+      <a class="volver" href="#arriba">Volver al armario</a>
+    </div>
+  </section>
+
+  <section class="seccion" id="camisetas" aria-labelledby="t-camisetas">
+    <figure class="seccion__foto"><img src="img/camisetas.webp" alt="Camiseta blanca de manga corta" width="180" height="786" loading="lazy" decoding="async"></figure>
+    <div class="seccion__texto">
+      <h2 id="t-camisetas">Camisetas</h2>
+      <p class="seccion__desc">Básicos de algodón que aguantan lavado tras lavado sin perder la forma.</p>
+      <ul class="piezas">
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/camisetas-1.webp" alt="Camiseta de algodón" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Camiseta de algodón</span>
+          <span class="pieza__detalle">Punto grueso, manga corta</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: blanco, negro y gris"><i style="--c:#f2f0ec" title="blanco"></i><i style="--c:#1d1e20" title="negro"></i><i style="--c:#8d8f92" title="gris"></i></span><span class="pieza__precio">19 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/camisetas-2.webp" alt="Camiseta de manga larga" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Camiseta de manga larga</span>
+          <span class="pieza__detalle">Algodón orgánico</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: blanco, crudo y marino"><i style="--c:#f2f0ec" title="blanco"></i><i style="--c:#e6dfd1" title="crudo"></i><i style="--c:#232a3a" title="marino"></i></span><span class="pieza__precio">25 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/camisetas-3.webp" alt="Polo de piqué" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Polo de piqué</span>
+          <span class="pieza__detalle">Tres botones</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: negro, marino y blanco"><i style="--c:#1d1e20" title="negro"></i><i style="--c:#232a3a" title="marino"></i><i style="--c:#f2f0ec" title="blanco"></i></span><span class="pieza__precio">35 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/camisetas-4.webp" alt="Camiseta de cuello en pico" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Camiseta de cuello en pico</span>
+          <span class="pieza__detalle">Corte entallado</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: blanco y gris"><i style="--c:#f2f0ec" title="blanco"></i><i style="--c:#8d8f92" title="gris"></i></span><span class="pieza__precio">19 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/camisetas-5.webp" alt="Camiseta de punto fino" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Camiseta de punto fino</span>
+          <span class="pieza__detalle">Mezcla de algodón y seda</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: negro y arena"><i style="--c:#1d1e20" title="negro"></i><i style="--c:#c9b596" title="arena"></i></span><span class="pieza__precio">29 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/camisetas-6.webp" alt="Pack de tres básicas" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Pack de tres básicas</span>
+          <span class="pieza__detalle">Blanca, gris y negra</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: blanco, gris y negro"><i style="--c:#f2f0ec" title="blanco"></i><i style="--c:#8d8f92" title="gris"></i><i style="--c:#1d1e20" title="negro"></i></span><span class="pieza__precio">49 €</span></span>
+        </li>
+      </ul>
+      <a class="volver" href="#arriba">Volver al armario</a>
+    </div>
+  </section>
+
+  <section class="seccion" id="pantalones" aria-labelledby="t-pantalones">
+    <figure class="seccion__foto"><img src="img/pantalones.webp" alt="Pantalón de pinzas gris y vaquero azul" width="270" height="885" loading="lazy" decoding="async"></figure>
+    <div class="seccion__texto">
+      <h2 id="t-pantalones">Pantalones</h2>
+      <p class="seccion__desc">Pinzas, vaqueros y chinos. Cortes rectos que funcionan con zapatilla y con zapato.</p>
+      <ul class="piezas">
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/pantalones-1.webp" alt="Pantalón de pinzas" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Pantalón de pinzas</span>
+          <span class="pieza__detalle">Lana fría, raya marcada</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: negro y gris oscuro"><i style="--c:#1d1e20" title="negro"></i><i style="--c:#4a4c50" title="gris oscuro"></i></span><span class="pieza__precio">69 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/pantalones-2.webp" alt="Vaquero recto" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Vaquero recto</span>
+          <span class="pieza__detalle">Denim de 13 onzas</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: vaquero y negro"><i style="--c:#3c5577" title="vaquero"></i><i style="--c:#1d1e20" title="negro"></i></span><span class="pieza__precio">59 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/pantalones-3.webp" alt="Chino" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Chino</span>
+          <span class="pieza__detalle">Algodón con un toque elástico</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: beige, oliva y marino"><i style="--c:#cdbb9c" title="beige"></i><i style="--c:#5d6150" title="oliva"></i><i style="--c:#232a3a" title="marino"></i></span><span class="pieza__precio">49 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/pantalones-4.webp" alt="Pantalón de pana" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Pantalón de pana</span>
+          <span class="pieza__detalle">Pana fina, corte recto</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: negro y marrón"><i style="--c:#1d1e20" title="negro"></i><i style="--c:#6a4b34" title="marrón"></i></span><span class="pieza__precio">65 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/pantalones-5.webp" alt="Vaquero ancho" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Vaquero ancho</span>
+          <span class="pieza__detalle">Tiro alto, bajo amplio</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: vaquero claro"><i style="--c:#7f9ab8" title="vaquero claro"></i></span><span class="pieza__precio">62 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/pantalones-6.webp" alt="Pantalón de lino" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Pantalón de lino</span>
+          <span class="pieza__detalle">Cintura elástica con cordón</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: arena y blanco"><i style="--c:#c9b596" title="arena"></i><i style="--c:#f2f0ec" title="blanco"></i></span><span class="pieza__precio">55 €</span></span>
+        </li>
+      </ul>
+      <a class="volver" href="#arriba">Volver al armario</a>
+    </div>
+  </section>
+
+  <section class="seccion" id="vestidos" aria-labelledby="t-vestidos">
+    <figure class="seccion__foto"><img src="img/vestidos.webp" alt="Vestido lencero largo en color topo" width="240" height="1215" loading="lazy" decoding="async"></figure>
+    <div class="seccion__texto">
+      <h2 id="t-vestidos">Vestidos</h2>
+      <p class="seccion__desc">Largos y fluidos, de los que caen bien y se mueven al andar.</p>
+      <ul class="piezas">
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/vestidos-1.webp" alt="Vestido lencero" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Vestido lencero</span>
+          <span class="pieza__detalle">Satén, tirantes finos</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: gris perla, topo y negro"><i style="--c:#c4c2bd" title="gris perla"></i><i style="--c:#9b8a78" title="topo"></i><i style="--c:#1d1e20" title="negro"></i></span><span class="pieza__precio">79 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/vestidos-2.webp" alt="Vestido camisero" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Vestido camisero</span>
+          <span class="pieza__detalle">Popelín, cinturón a juego</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: crudo y azul cielo"><i style="--c:#e6dfd1" title="crudo"></i><i style="--c:#9db3d4" title="azul cielo"></i></span><span class="pieza__precio">69 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/vestidos-3.webp" alt="Vestido de punto" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Vestido de punto</span>
+          <span class="pieza__detalle">Canalé ajustado, largo midi</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: negro y crudo"><i style="--c:#1d1e20" title="negro"></i><i style="--c:#e6dfd1" title="crudo"></i></span><span class="pieza__precio">75 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/vestidos-4.webp" alt="Vestido midi plisado" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Vestido midi plisado</span>
+          <span class="pieza__detalle">Gasa con forro</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: verde botella y rosa palo"><i style="--c:#2f4a3c" title="verde botella"></i><i style="--c:#d8b4aa" title="rosa palo"></i></span><span class="pieza__precio">85 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/vestidos-5.webp" alt="Vestido de crepé" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Vestido de crepé</span>
+          <span class="pieza__detalle">Escote cuadrado</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: negro"><i style="--c:#1d1e20" title="negro"></i></span><span class="pieza__precio">89 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/vestidos-6.webp" alt="Vestido de lino" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Vestido de lino</span>
+          <span class="pieza__detalle">Tirante ancho, bolsillos</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: arena y blanco"><i style="--c:#c9b596" title="arena"></i><i style="--c:#f2f0ec" title="blanco"></i></span><span class="pieza__precio">72 €</span></span>
+        </li>
+      </ul>
+      <a class="volver" href="#arriba">Volver al armario</a>
+    </div>
+  </section>
+
+  <section class="seccion" id="calzado" aria-labelledby="t-calzado">
+    <figure class="seccion__foto seccion__foto--ancha"><img src="img/calzado.webp" alt="Zapatillas de piel gris" width="345" height="216" loading="lazy" decoding="async"></figure>
+    <div class="seccion__texto">
+      <h2 id="t-calzado">Calzado</h2>
+      <p class="seccion__desc">Zapatillas de piel y zapatos para cerrar el conjunto.</p>
+      <ul class="piezas">
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/calzado-1.webp" alt="Zapatillas de piel" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Zapatillas de piel</span>
+          <span class="pieza__detalle">Suela de goma cosida</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: blanco y gris oscuro"><i style="--c:#f2f0ec" title="blanco"></i><i style="--c:#4a4c50" title="gris oscuro"></i></span><span class="pieza__precio">89 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/calzado-2.webp" alt="Mocasín de ante" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Mocasín de ante</span>
+          <span class="pieza__detalle">Antifaz y suela de cuero</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: tabaco y marino"><i style="--c:#7a5434" title="tabaco"></i><i style="--c:#232a3a" title="marino"></i></span><span class="pieza__precio">99 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/calzado-3.webp" alt="Bota chelsea" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Bota chelsea</span>
+          <span class="pieza__detalle">Elásticos laterales</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: marrón y negro"><i style="--c:#6a4b34" title="marrón"></i><i style="--c:#1d1e20" title="negro"></i></span><span class="pieza__precio">119 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/calzado-4.webp" alt="Derby de piel" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Derby de piel</span>
+          <span class="pieza__detalle">Piel lisa encerada</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: marrón y negro"><i style="--c:#6a4b34" title="marrón"></i><i style="--c:#1d1e20" title="negro"></i></span><span class="pieza__precio">109 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/calzado-5.webp" alt="Zapatilla de lona" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Zapatilla de lona</span>
+          <span class="pieza__detalle">Algodón y suela vulcanizada</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: vaquero y crudo"><i style="--c:#3c5577" title="vaquero"></i><i style="--c:#e6dfd1" title="crudo"></i></span><span class="pieza__precio">49 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/calzado-6.webp" alt="Botín de cordones" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Botín de cordones</span>
+          <span class="pieza__detalle">Suela dentada</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: marrón y negro"><i style="--c:#6a4b34" title="marrón"></i><i style="--c:#1d1e20" title="negro"></i></span><span class="pieza__precio">115 €</span></span>
+        </li>
+      </ul>
+      <a class="volver" href="#arriba">Volver al armario</a>
+    </div>
+  </section>
+
+  <section class="seccion" id="accesorios" aria-labelledby="t-accesorios">
+    <figure class="seccion__foto seccion__foto--ancha"><img src="img/accesorios.webp" alt="Caja de tela gris" width="420" height="300" loading="lazy" decoding="async"></figure>
+    <div class="seccion__texto">
+      <h2 id="t-accesorios">Accesorios</h2>
+      <p class="seccion__desc">Lo que cabe en la caja: cinturones, bufandas, gorros y los detalles que rematan.</p>
+      <ul class="piezas">
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/accesorios-1.webp" alt="Cinturón de piel" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Cinturón de piel</span>
+          <span class="pieza__detalle">Hebilla de latón</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: marrón y negro"><i style="--c:#6a4b34" title="marrón"></i><i style="--c:#1d1e20" title="negro"></i></span><span class="pieza__precio">35 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/accesorios-2.webp" alt="Bufanda de lana" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Bufanda de lana</span>
+          <span class="pieza__detalle">Lana de cordero</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: burdeos, gris y camel"><i style="--c:#5e2630" title="burdeos"></i><i style="--c:#8d8f92" title="gris"></i><i style="--c:#a07a55" title="camel"></i></span><span class="pieza__precio">29 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/accesorios-3.webp" alt="Gorro de punto" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Gorro de punto</span>
+          <span class="pieza__detalle">Vuelta ancha</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: negro, rosa palo y mostaza"><i style="--c:#1d1e20" title="negro"></i><i style="--c:#d8b4aa" title="rosa palo"></i><i style="--c:#b9913c" title="mostaza"></i></span><span class="pieza__precio">19 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/accesorios-4.webp" alt="Guantes de piel" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Guantes de piel</span>
+          <span class="pieza__detalle">Forro de cachemira</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: negro y marrón"><i style="--c:#1d1e20" title="negro"></i><i style="--c:#6a4b34" title="marrón"></i></span><span class="pieza__precio">39 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/accesorios-5.webp" alt="Calcetines de algodón" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Calcetines de algodón</span>
+          <span class="pieza__detalle">Pack de tres pares</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: verde botella, gris y burdeos"><i style="--c:#2f4a3c" title="verde botella"></i><i style="--c:#8d8f92" title="gris"></i><i style="--c:#5e2630" title="burdeos"></i></span><span class="pieza__precio">15 €</span></span>
+        </li>
+        <li class="pieza">
+          <img class="pieza__foto" src="img/productos/accesorios-6.webp" alt="Bolso de mano" width="480" height="480" loading="lazy" decoding="async">
+          <span class="pieza__nombre">Bolso de mano</span>
+          <span class="pieza__detalle">Piel con asa corta</span>
+          <span class="pieza__pie"><span class="pieza__colores" role="img" aria-label="Colores: tabaco y negro"><i style="--c:#7a5434" title="tabaco"></i><i style="--c:#1d1e20" title="negro"></i></span><span class="pieza__precio">95 €</span></span>
+        </li>
+      </ul>
+      <a class="volver" href="#arriba">Volver al armario</a>
+      <p class="seccion__nota">Prendas y precios de ejemplo. Una demo de <a href="../">CGA Finanz</a>.</p>
+      <details class="creditos"><summary>Fotos de producto: Unsplash</summary><ul>
+        <li>Parka acolchada con capucha: <a href="https://unsplash.com/photos/person-walking-along-snow-covered-field-loEcRIcenT8" rel="noopener">foto en Unsplash</a></li>
+        <li>Abrigo largo de paño: <a href="https://unsplash.com/photos/man-in-brown-coat-and-black-pants-iIjResyhhW0" rel="noopener">foto en Unsplash</a></li>
+        <li>Trenca de lana: <a href="https://unsplash.com/photos/person-in-gray-and-blue-coat-yCcsBRcqkXA" rel="noopener">foto en Unsplash</a></li>
+        <li>Chaquetón marinero: <a href="https://unsplash.com/photos/man-in-peacoat-and-jeans-on-ship-deck-6dA76NWOxlw" rel="noopener">foto en Unsplash</a></li>
+        <li>Plumífero ligero: <a href="https://unsplash.com/photos/a-woman-wearing-a-white-jacket-and-sunglasses-87m1_NfKld4" rel="noopener">foto en Unsplash</a></li>
+        <li>Gabardina clásica: <a href="https://unsplash.com/photos/a-woman-in-a-trench-coat-posing-for-a-picture-5vrque5NVHI" rel="noopener">foto en Unsplash</a></li>
+        <li>Americana azul marino: <a href="https://unsplash.com/photos/two-jackets-hanging-on-a-clothes-line-cYRsB4liZPs" rel="noopener">foto en Unsplash</a></li>
+        <li>Chaqueta de lana: <a href="https://unsplash.com/photos/a-hand-reaches-for-a-gray-jacket-in-a-closet-tJj88371HJ0" rel="noopener">foto en Unsplash</a></li>
+        <li>Cazadora de ante: <a href="https://unsplash.com/photos/man-wearing-a-suede-jacket-white-shirt-and-jeans-Gc5Rpu9186o" rel="noopener">foto en Unsplash</a></li>
+        <li>Cazadora vaquera: <a href="https://unsplash.com/photos/blue-denim-button-up-jacket-QRN47la37gw" rel="noopener">foto en Unsplash</a></li>
+        <li>Sobrechaqueta acolchada: <a href="https://unsplash.com/photos/person-with-hands-clasped-behind-back-Nh6jl1vK15M" rel="noopener">foto en Unsplash</a></li>
+        <li>Bomber de nailon: <a href="https://unsplash.com/photos/brown-bomber-jacket-on-hanger-Fg15LdqpWrs" rel="noopener">foto en Unsplash</a></li>
+        <li>Sudadera con capucha: <a href="https://unsplash.com/photos/a-man-with-a-beard-wearing-a-white-hoodie-VoP2WK9rTa4" rel="noopener">foto en Unsplash</a></li>
+        <li>Sudadera de cuello redondo: <a href="https://unsplash.com/photos/woman-wearing-orange-crew-neck-sweatshirt-standing-while-putting-right-hand-on-her-head-7ITfJfAxxY4" rel="noopener">foto en Unsplash</a></li>
+        <li>Sudadera con cremallera: <a href="https://unsplash.com/photos/a-man-in-a-white-hoodie-is-standing-with-his-hands-on-his-hips-gCFwcwxhBlM" rel="noopener">foto en Unsplash</a></li>
+        <li>Sudadera de medio cuello: <a href="https://unsplash.com/photos/man-in-white-quarter-zip-sweatshirt-80aCUq3d5xU" rel="noopener">foto en Unsplash</a></li>
+        <li>Jersey de punto grueso: <a href="https://unsplash.com/photos/a-brown-knitted-sweater-hangs-on-a-white-hanger-g3AwbdZut70" rel="noopener">foto en Unsplash</a></li>
+        <li>Cárdigan de punto: <a href="https://unsplash.com/photos/woman-in-yellow-knit-cardigan-qFDf9mQK0uQ" rel="noopener">foto en Unsplash</a></li>
+        <li>Camisa Oxford: <a href="https://unsplash.com/photos/a-person-wearing-a-blue-shirt-and-glasses-VYHp5EvLvXY" rel="noopener">foto en Unsplash</a></li>
+        <li>Sobrecamisa de franela: <a href="https://unsplash.com/photos/warm-flannel-shirts-with-various-patterns-hanging-5RWX2YahHqA" rel="noopener">foto en Unsplash</a></li>
+        <li>Camisa de lino: <a href="https://unsplash.com/photos/a-white-shirt-hanging-on-a-clothes-line-S4f4apZd-hA" rel="noopener">foto en Unsplash</a></li>
+        <li>Camisa de rayas: <a href="https://unsplash.com/photos/man-in-blue-and-white-plaid-dress-shirt-bGg3BbYfNBY" rel="noopener">foto en Unsplash</a></li>
+        <li>Camisa vaquera: <a href="https://unsplash.com/photos/blue-levis-denim-apparel-oPYn4s5xEec" rel="noopener">foto en Unsplash</a></li>
+        <li>Camisa de cuadros: <a href="https://unsplash.com/photos/red-and-black-plaid-dress-shirt-Kvu8S9HlvcA" rel="noopener">foto en Unsplash</a></li>
+        <li>Camiseta de algodón: <a href="https://unsplash.com/photos/white-crew-neck-t-shirt-acn5ERAeSb4" rel="noopener">foto en Unsplash</a></li>
+        <li>Camiseta de manga larga: <a href="https://unsplash.com/photos/white-crew-neck-long-sleeve-shirt-7cERndkOyDw" rel="noopener">foto en Unsplash</a></li>
+        <li>Polo de piqué: <a href="https://unsplash.com/photos/black-under-armour-polo-shirt-o5-3txB1M3w" rel="noopener">foto en Unsplash</a></li>
+        <li>Camiseta de cuello en pico: <a href="https://unsplash.com/photos/white-crew-neck-t-shirt-hanged-on-black-clothes-hanger-TvL5vIgwiwo" rel="noopener">foto en Unsplash</a></li>
+        <li>Camiseta de punto fino: <a href="https://unsplash.com/photos/black-crew-neck-t-shirt-6Nub980bI3I" rel="noopener">foto en Unsplash</a></li>
+        <li>Pack de tres básicas: <a href="https://unsplash.com/photos/assorted-color-folded-shirts-on-wooden-panel-tWOz2_EK5EQ" rel="noopener">foto en Unsplash</a></li>
+        <li>Pantalón de pinzas: <a href="https://unsplash.com/photos/man-in-white-t-shirt-and-black-pants-standing-on-white-floor-ylHcWlrMlzs" rel="noopener">foto en Unsplash</a></li>
+        <li>Vaquero recto: <a href="https://unsplash.com/photos/five-pairs-of-jeans-hanging-on-a-clothes-rack-2QSK4kFoVZE" rel="noopener">foto en Unsplash</a></li>
+        <li>Chino: <a href="https://unsplash.com/photos/man-walking-through-agave-field-SShHcTEcHi0" rel="noopener">foto en Unsplash</a></li>
+        <li>Pantalón de pana: <a href="https://unsplash.com/photos/a-pair-of-black-jeans-sitting-on-top-of-a-white-floor-h6PKsr0wDH4" rel="noopener">foto en Unsplash</a></li>
+        <li>Vaquero ancho: <a href="https://unsplash.com/photos/woman-in-black-long-sleeve-shirt-and-blue-denim-jeans-standing-beside-black-metal-roll-up-5ervPMKFr50" rel="noopener">foto en Unsplash</a></li>
+        <li>Pantalón de lino: <a href="https://unsplash.com/photos/woman-in-white-shirt-and-trousers-Ok9zDSlE2bI" rel="noopener">foto en Unsplash</a></li>
+        <li>Vestido lencero: <a href="https://unsplash.com/photos/woman-in-silver-dress-and-coat-o0MlA_-IwLc" rel="noopener">foto en Unsplash</a></li>
+        <li>Vestido camisero: <a href="https://unsplash.com/photos/a-woman-standing-in-front-of-a-white-wall-TlwDP1sa1mQ" rel="noopener">foto en Unsplash</a></li>
+        <li>Vestido de punto: <a href="https://unsplash.com/photos/young-woman-in-a-black-dress-standing-against-wood-paneling-FplK_1Z7798" rel="noopener">foto en Unsplash</a></li>
+        <li>Vestido midi plisado: <a href="https://unsplash.com/photos/woman-in-elegant-dark-green-pleated-gown-SpuJyhnlxzM" rel="noopener">foto en Unsplash</a></li>
+        <li>Vestido de crepé: <a href="https://unsplash.com/photos/woman-poses-in-black-dress-near-stone-wall-eAeKWs5MpgY" rel="noopener">foto en Unsplash</a></li>
+        <li>Vestido de lino: <a href="https://unsplash.com/photos/a-woman-poses-in-a-simple-linen-dress-dziVRZYOFpI" rel="noopener">foto en Unsplash</a></li>
+        <li>Zapatillas de piel: <a href="https://unsplash.com/photos/a-pair-of-white-sneakers-sitting-on-top-of-a-green-box-EgN1AQ37AuU" rel="noopener">foto en Unsplash</a></li>
+        <li>Mocasín de ante: <a href="https://unsplash.com/photos/a-pair-of-brown-suede-loafers-with-gold-hardwares-KOavcW0p7oc" rel="noopener">foto en Unsplash</a></li>
+        <li>Bota chelsea: <a href="https://unsplash.com/photos/a-pair-of-brown-leather-chelsea-boots-on-wood-ju-B5nlGXzE" rel="noopener">foto en Unsplash</a></li>
+        <li>Derby de piel: <a href="https://unsplash.com/photos/brown-leather-lace-up-shoes-99NxpMVxWDA" rel="noopener">foto en Unsplash</a></li>
+        <li>Zapatilla de lona: <a href="https://unsplash.com/photos/a-pair-of-blue-sneakers-sitting-on-top-of-a-wooden-floor-JavdKoyGF28" rel="noopener">foto en Unsplash</a></li>
+        <li>Botín de cordones: <a href="https://unsplash.com/photos/brown-leather-lace-up-boots-esxf7PJmExQ" rel="noopener">foto en Unsplash</a></li>
+        <li>Cinturón de piel: <a href="https://unsplash.com/photos/a-leather-belt-on-a-black-surface-eNEa7Gsfzzs" rel="noopener">foto en Unsplash</a></li>
+        <li>Bufanda de lana: <a href="https://unsplash.com/photos/red-and-black-striped-textile-9dDJk8lvUwg" rel="noopener">foto en Unsplash</a></li>
+        <li>Gorro de punto: <a href="https://unsplash.com/photos/assorted-color-knitted-hat-lot-MNzyXXfnnCg" rel="noopener">foto en Unsplash</a></li>
+        <li>Guantes de piel: <a href="https://unsplash.com/photos/a-man-wearing-black-leather-gloves-driving-a-car-5fnmt6S7y4o" rel="noopener">foto en Unsplash</a></li>
+        <li>Calcetines de algodón: <a href="https://unsplash.com/photos/a-pair-of-green-socks-laying-on-top-of-a-white-surface-8Al2ylhlCYk" rel="noopener">foto en Unsplash</a></li>
+        <li>Bolso de mano: <a href="https://unsplash.com/photos/brown-leather-satchel-bag-on-gray-concrete-surface-near-green-plant-at-daytime-pFLNV4gkXsc" rel="noopener">foto en Unsplash</a></li>
+      </ul></details>
+    </div>
+  </section>
+</div>
+
+<section class="escena escena--eco" aria-hidden="true" inert>
+  <div class="escena__fijo">
+    <div class="escena__lienzo">
+      <canvas class="escena__canvas" width="1920" height="1080"></canvas>
+      <div class="puntos" aria-hidden="true">
+        <span class="punto" style="--x:455;--y:300;--d:0.0s"></span>
+        <span class="punto" style="--x:518;--y:290;--d:0.2s"></span>
+        <span class="punto" style="--x:561;--y:300;--d:0.4s"></span>
+        <span class="punto" style="--x:602;--y:290;--d:0.6s"></span>
+        <span class="punto" style="--x:648;--y:280;--d:0.8s"></span>
+        <span class="punto" style="--x:690;--y:290;--d:1.0s"></span>
+        <span class="punto" style="--x:735;--y:300;--d:1.2s"></span>
+        <span class="punto" style="--x:776;--y:340;--d:1.4s"></span>
+        <span class="punto" style="--x:813;--y:290;--d:1.6s"></span>
+        <span class="punto" style="--x:852;--y:400;--d:1.8s"></span>
+        <span class="punto" style="--x:512;--y:576;--d:2.0s"></span>
+        <span class="punto" style="--x:786;--y:565;--d:2.2s"></span>
+      </div>
+    </div>
+    <div class="escena__intro">
+      <p class="escena__titulo">El armario</p>
+      <div class="carga" aria-hidden="true"><span></span></div>
+    </div>
+    <p class="escena__pista">Toca una prenda o baja para ver las secciones.</p>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
