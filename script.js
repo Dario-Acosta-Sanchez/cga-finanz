@@ -4,7 +4,7 @@
 const CONFIG = {
   telefono: '646 81 85 54',   // se muestra tal cual
   whatsapp: '34646818554',   // solo cifras con prefijo
-  email: '',      // ej. 'hola@dominio.es'
+  email: 'cgaespain@gmail.com',
 };
 
 const soloCifras = (s) => s.replace(/\D/g, '');
