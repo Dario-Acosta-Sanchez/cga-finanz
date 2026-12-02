@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · APLOMO</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1D2023">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="pn-body">
+<div class="franja" role="note">Demo de PuntoZero · los datos se guardan solo en este navegador · PIN 1234</div>
+<header class="pn-cab">
+  <div class="wrap">
+    <img src="img/aplomo-horizontal-color-oscuro-sin-fondo.svg" alt="APLOMO" width="174" height="30">
+    <span class="pn-t">Panel</span>
+    <div class="sp" id="pnSalir" hidden>
+      <a class="btn btn-linea btn-sm" href="index.html#presupuesto">Ver la web</a>
+      <button class="btn btn-linea btn-sm" id="btnSalir" type="button">Salir</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <form class="pn-pin" id="pin">
+    <svg viewBox="0 0 100 100" width="64" height="64" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1D2023"/><line x1="50" y1="0" x2="50" y2="33" stroke="#D4EE3B" stroke-width="3.2"/><rect x="45" y="31" width="10" height="7.5" rx="1.2" fill="#D4EE3B"/><path d="M39 38H61L69.5 51L50 82L30.5 51Z" fill="#D4EE3B"/><path d="M50 38H61L69.5 51L50 82Z" fill="#B3CC1F"/><line x1="40" y1="89.5" x2="60" y2="89.5" stroke="#D4EE3B" stroke-width="3.2" stroke-linecap="round"/></svg>
+    <h1>Acceso profesional</h1>
+    <p class="mini">Solicitudes de presupuesto, tarifas y datos de tu negocio.</p>
+    <input id="pinIn" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="PIN" placeholder="····">
+    <button class="btn btn-nivel" type="submit" style="width:100%">Entrar</button>
+    <p class="aviso mal" id="pinMal" role="alert"></p>
+  </form>
+
+  <div id="panel" hidden>
+    <nav class="pn-tabs" role="tablist">
+      <button role="tab" data-tab="sol" aria-selected="true">Solicitudes<span class="n" id="nNuevas" hidden></span></button>
+      <button role="tab" data-tab="tar" aria-selected="false">Mis tarifas</button>
+      <button role="tab" data-tab="neg" aria-selected="false">Mi negocio</button>
+    </nav>
+
+    <section id="tab-sol" role="tabpanel">
+      <div class="pn-kpis" id="kpis"></div>
+      <div class="pn-card">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+          <div><h2>Presupuestos que te han pedido</h2><p class="mini">Cada vez que alguien pulsa «Quiero la visita gratis» en la web, aparece aquí.</p></div>
+          <div class="acciones"><button class="btn btn-linea-osc btn-sm" id="btnCsv" type="button">Exportar a Excel (CSV)</button><button class="btn btn-linea-osc btn-sm" id="btnEjemplos" type="button">Cargar ejemplos</button></div>
+        </div>
+        <div id="listaSol"></div>
+      </div>
+    </section>
+
+    <section id="tab-tar" role="tabpanel" hidden>
+      <p class="pn-nota">Cambia un precio, pulsa <b>Guardar</b> y la web de este navegador ya calcula con él. Para que valga para todo el mundo, pulsa <b>Descargar tarifas.js</b> y mándanoslo (o, en la versión con base de datos, se publica solo).</p>
+      <div class="pn-card"><h2>Trabajos</h2><p>Precio sin IVA con placa normal, materiales y mano de obra incluidos. «Rendimiento» es lo que haces en un día: sirve para calcular el plazo.</p>
+        <div class="pn-scroll"><table class="pn-tabla" id="tTrab"></table></div></div>
+      <div class="pn-grid2">
+        <div class="pn-card"><h2>Placas especiales</h2><p>Suplemento por m² de placa.</p><table class="pn-tabla" id="tPlacas"></table></div>
+        <div class="pn-card"><h2>Extras</h2><p>Se suman al precio del m².</p><table class="pn-tabla" id="tExtras"></table></div>
+        <div class="pn-card"><h2>Desplazamiento</h2><p>Según los km desde <span class="js-base"></span>.</p><table class="pn-tabla" id="tDesp"></table></div>
+        <div class="pn-card"><h2>Ajustes</h2><p>Mínimos, horquilla y plazos.</p><table class="pn-tabla" id="tAjustes"></table></div>
+      </div>
+      <div class="pn-barra"><span id="tarEstado"></span>
+        <button class="btn btn-linea btn-sm" id="btnReset" type="button">Volver a los de fábrica</button>
+        <button class="btn btn-linea btn-sm" id="btnDescargar" type="button">Descargar tarifas.js</button>
+        <button class="btn btn-nivel btn-sm" id="btnGuardar" type="button">Guardar</button>
+      </div>
+    </section>
+
+    <section id="tab-neg" role="tabpanel" hidden>
+      <div class="pn-card"><h2>Datos que salen en tus presupuestos</h2><p>Nombre, NIF y contacto aparecen en la cabecera del PDF; el WhatsApp es al que llegan las solicitudes.</p>
+        <div class="pn-campos" id="fNeg"></div>
+      </div>
+      <div class="pn-card"><h2>Condiciones</h2><p>Una por línea. Salen al pie de cada presupuesto.</p>
+        <div class="pn-campos" style="grid-template-columns:1fr"><textarea id="fCond"></textarea></div>
+      </div>
+      <div class="pn-barra"><span>Se guarda junto con las tarifas.</span><button class="btn btn-nivel btn-sm" id="btnGuardar2" type="button">Guardar</button></div>
+    </section>
+  </div>
+</main>
+
+<dialog class="dlg" id="dlgDoc" aria-label="Presupuesto">
+  <div class="dlg-barra">
+    <button class="btn btn-nivel btn-sm" id="dlgPrint" type="button">Guardar PDF / Imprimir</button>
+    <button class="dlg-x" id="dlgClose" type="button" aria-label="Cerrar">×</button>
+  </div>
+  <div class="dlg-cuerpo" id="dlgCuerpo"></div>
+</dialog>
+<div id="print-root" aria-hidden="true"></div>
+
+<script src="tarifas.js"></script>
+<script src="core.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

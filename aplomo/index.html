@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APLOMO · Pladur, techos y aislamiento · Presupuesto al momento</title>
+<meta name="description" content="Tabiques, techos, trasdosados, foseados LED y aislamiento con placa de yeso laminado en la Campiña de Córdoba. Calcula tu presupuesto en un minuto, sin esperar llamadas.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1D2023">
+<meta property="og:title" content="APLOMO · Paredes a plomo. Presupuesto al momento.">
+<meta property="og:description" content="Pladur, techos y aislamiento. Calcula tu presupuesto en un minuto.">
+<meta property="og:image" content="img/og.png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/ArchivoExpanded-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="franja" role="note">Propuesta de <b>PuntoZero</b> · precios, teléfono y datos <b>de ejemplo</b></div>
+
+<header class="cab" id="arriba">
+  <div class="wrap cab-in">
+    <a href="#arriba" class="cab-logo" aria-label="APLOMO, inicio"><img src="img/aplomo-horizontal-color-oscuro-sin-fondo.svg" alt="APLOMO · Pladur, techos y aislamiento" width="214" height="37"></a>
+    <nav class="cab-nav" aria-label="Secciones">
+      <a href="#servicios">Trabajos</a>
+      <a href="#por-dentro">Por dentro</a>
+      <a href="#como">Cómo trabajo</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#presupuesto" class="btn btn-nivel btn-sm">Calcula tu precio</a>
+  </div>
+</header>
+
+<main>
+<!-- ═════════ PORTADA ═════════ -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="eyebrow eyebrow-osc">Pladur · Techos · Aislamiento · Campiña de Córdoba</p>
+      <h1>Paredes <span class="hl">a plomo.</span><br>Presupuesto al momento.</h1>
+      <p class="hero-sub">Tabiques, techos, trasdosados, foseados para LED y aislamiento. Dime qué necesitas y la web te da el precio <strong>ahora mismo</strong>, por escrito y desglosado. Sin esperar a que nadie te llame.</p>
+      <div class="hero-cta">
+        <a href="#presupuesto" class="btn btn-nivel btn-lg">Calcular mi presupuesto <span aria-hidden="true">→</span></a>
+        <a href="#" class="btn btn-linea btn-lg js-wa">WhatsApp</a>
+      </div>
+      <ul class="hero-datos">
+        <li><b>1 min</b><span>para tener tu precio</span></li>
+        <li><b>0 €</b><span>visita y medición</span></li>
+        <li><b>0 escombro</b><span>obra en seco y limpia</span></li>
+      </ul>
+    </div>
+    <div class="hero-plomo" aria-hidden="true">
+      <svg viewBox="0 0 400 470" class="plomo-svg" id="plomoSvg">
+        <rect x="0" y="0" width="400" height="10" fill="#2E3338"/>
+        <rect x="150" y="10" width="100" height="5" fill="#8D969E"/>
+        <g id="pendulo">
+          <line x1="200" y1="12" x2="200" y2="286" stroke="#D4EE3B" stroke-width="2.5"/>
+          <g transform="translate(160 262) scale(.8)">
+            <rect x="45" y="31" width="10" height="7.5" rx="1.2" fill="#D4EE3B"/>
+            <path d="M39 38H61L69.5 51L50 82L30.5 51Z" fill="#D4EE3B"/>
+            <path d="M50 38H61L69.5 51L50 82Z" fill="#B3CC1F"/>
+          </g>
+        </g>
+        <g class="plomo-marca">
+          <line x1="150" y1="342" x2="250" y2="342" stroke="#F4F1EA" stroke-width="3" stroke-linecap="round"/>
+          <line x1="200" y1="330" x2="200" y2="354" stroke="#F4F1EA" stroke-width="1.5"/>
+        </g>
+        <g class="plomo-cota" id="plomoCota">
+          <line x1="96" y1="12" x2="96" y2="342" stroke="#8D969E" stroke-width="1.2"/>
+          <line x1="90" y1="18" x2="102" y2="6" stroke="#8D969E" stroke-width="2"/>
+          <line x1="90" y1="348" x2="102" y2="336" stroke="#8D969E" stroke-width="2"/>
+          <text x="84" y="180" transform="rotate(-90 84 180)" text-anchor="middle" class="plomo-txt">2,60 m</text>
+          <text x="200" y="392" text-anchor="middle" class="plomo-ok" id="plomoOk">A PLOMO · ±0 mm ✓</text>
+        </g>
+      </svg>
+      <button class="plomo-toca" id="plomoToca" type="button">Tócala</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ TRABAJOS ═════════ -->
+<section class="sec" id="servicios">
+  <div class="wrap">
+    <header class="sec-h">
+      <p class="eyebrow">Lo que hago</p>
+      <h2>Todo lo que se hace con placa de yeso</h2>
+      <p>Pulsa cualquiera y te lleva directo a calcular su precio. Precios orientativos sin IVA.</p>
+    </header>
+    <div class="servicios" id="listaServicios"></div>
+  </div>
+</section>
+
+<!-- ═════════ POR DENTRO ═════════ -->
+<section class="sec sec-placa" id="por-dentro">
+  <div class="wrap dentro">
+    <div class="dentro-txt">
+      <p class="eyebrow">Por dentro</p>
+      <h2>Lo que no se ve también se hace bien</h2>
+      <p>Una pared de pladur buena no depende de la placa, sino de lo que lleva detrás. Esto es lo que pongo en cada tabique, y lo verás escrito en tu presupuesto:</p>
+      <ul class="lista-check">
+        <li><b>Perfilería galvanizada</b> de 48 mm, con montantes cada 60 cm (cada 40 si van a colgar peso).</li>
+        <li><b>Lana mineral</b> dentro, si quieres aislar del frío, del calor o del vecino.</li>
+        <li><b>Placa de 12,5 mm</b> de primera marca: normal, hidrófuga para baños, ignífuga o acústica.</li>
+        <li><b>Cinta y tres manos de pasta</b> en cada junta, lijado fino: lista para pintar sin que se note nada.</li>
+      </ul>
+    </div>
+    <figure class="dentro-fig">
+      <svg viewBox="0 0 640 420" role="img" aria-label="Corte de un tabique de pladur: canales, montantes, lana mineral, placa, juntas y pintura">
+        <defs>
+          <pattern id="lana" width="22" height="14" patternUnits="userSpaceOnUse">
+            <rect width="22" height="14" fill="#E9D58A"/>
+            <path d="M0 7c4-6 7 6 11 0s7 6 11 0" fill="none" stroke="#CDB45E" stroke-width="1.6"/>
+          </pattern>
+          <pattern id="ladr" width="40" height="20" patternUnits="userSpaceOnUse">
+            <rect width="40" height="20" fill="#d9cfc2"/>
+            <path d="M0 0h40M0 10h40M10 0v10M30 10v10" stroke="#c4b8a8" stroke-width="1.4"/>
+          </pattern>
+        </defs>
+        <rect x="20" y="30" width="600" height="340" fill="#E6E1D7"/>
+        <rect x="186" y="44" width="236" height="312" fill="url(#lana)"/>
+        <g fill="#AEB5BB" stroke="#8D969E" stroke-width="1.5">
+          <rect x="20" y="30" width="600" height="14"/>
+          <rect x="20" y="356" width="600" height="14"/>
+          <rect x="66" y="44" width="12" height="312"/>
+          <rect x="176" y="44" width="12" height="312"/>
+          <rect x="286" y="44" width="12" height="312"/>
+          <rect x="396" y="44" width="12" height="312"/>
+          <rect x="506" y="44" width="12" height="312"/>
+        </g>
+        <path d="M300 44 H620 V356 H300 Z" fill="#F4F1EA"/>
+        <path d="M300 44 H312 V356 H300 Z" fill="#E2DED4"/>
+        <rect x="503" y="44" width="18" height="312" fill="#ECE7DC"/>
+        <rect x="508" y="44" width="8" height="312" fill="#F9F7F2"/>
+        <rect x="540" y="44" width="80" height="312" fill="#FFFFFF"/>
+        <g fill="#5F676E">
+          <circle cx="402" cy="70" r="2.4"/><circle cx="402" cy="130" r="2.4"/><circle cx="402" cy="190" r="2.4"/><circle cx="402" cy="250" r="2.4"/><circle cx="402" cy="310" r="2.4"/>
+          <circle cx="306" cy="100" r="2.4"/><circle cx="306" cy="160" r="2.4"/><circle cx="306" cy="220" r="2.4"/><circle cx="306" cy="280" r="2.4"/>
+        </g>
+        <g class="cota-l" font-family="JetBrains Mono, monospace" font-size="13" fill="#1D2023">
+          <line x1="72" y1="16" x2="72" y2="30" stroke="#1D2023"/><text x="72" y="12" text-anchor="middle">Canal 48 mm</text>
+          <line x1="72" y1="200" x2="72" y2="398" stroke="#1D2023"/><text x="80" y="412">Montante cada 60 cm</text>
+          <line x1="240" y1="200" x2="240" y2="398" stroke="#1D2023" opacity="0"/>
+          <circle cx="240" cy="160" r="4" fill="#1D2023"/><line x1="240" y1="160" x2="240" y2="18" stroke="#1D2023"/><text x="246" y="16">Lana mineral 45 mm</text>
+          <circle cx="360" cy="300" r="4" fill="#1D2023"/><line x1="360" y1="300" x2="360" y2="398" stroke="#1D2023"/><text x="320" y="412">Placa 12,5 mm</text>
+          <circle cx="512" cy="230" r="4" fill="#1D2023"/><line x1="512" y1="230" x2="512" y2="398" stroke="#1D2023"/><text x="470" y="412">Cinta + pasta</text>
+          <circle cx="590" cy="120" r="4" fill="#1D2023"/><line x1="590" y1="120" x2="590" y2="18" stroke="#1D2023"/><text x="626" y="16" text-anchor="end">Lista para pintar</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- ═════════ PRESUPUESTADOR ═════════ -->
+<section class="sec calc" id="presupuesto">
+  <div class="wrap">
+    <header class="sec-h">
+      <p class="eyebrow">Presupuesto al momento</p>
+      <h2>Calcula tu precio ahora</h2>
+      <p>Elige el trabajo, pon las medidas y la web te hace el presupuesto, desglosado y por escrito. Puedes añadir varias cosas. Después vengo a medir gratis y te lo confirmo.</p>
+    </header>
+
+    <div class="calc-grid">
+      <div class="calc-main">
+        <div class="paso" id="paso1">
+          <h3><span class="paso-n">1</span> ¿Qué quieres hacer?</h3>
+          <div class="tipos" id="tipos" role="list"></div>
+          <div class="config" id="config" hidden></div>
+          <div class="partidas-box" id="partidasBox" hidden>
+            <h4>Tus trabajos</h4>
+            <ul class="partidas" id="partidas"></ul>
+            <p class="mini">¿Algo más? Elige otro trabajo arriba y se suma.</p>
+          </div>
+        </div>
+
+        <div class="paso" id="paso2">
+          <h3><span class="paso-n">2</span> Tu obra</h3>
+          <div class="campo">
+            <label for="municipio">¿Dónde es?</label>
+            <select id="municipio"></select>
+          </div>
+          <div class="campo">
+            <span class="lbl">¿Para cuándo?</span>
+            <div class="chips" id="plazos"></div>
+          </div>
+          <div class="campo">
+            <span class="lbl">¿Qué es?</span>
+            <div class="chips" id="ivas"></div>
+          </div>
+        </div>
+
+        <div class="paso" id="paso3">
+          <h3><span class="paso-n">3</span> Llévatelo</h3>
+          <p class="mini">Tus datos solo hacen falta si quieres que vaya a medir. No los usamos para nada más.</p>
+          <div class="campos3">
+            <div class="campo"><label for="cNombre">Nombre</label><input id="cNombre" autocomplete="name" placeholder="Tu nombre"></div>
+            <div class="campo"><label for="cTel">Teléfono</label><input id="cTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="600 000 000"></div>
+            <div class="campo"><label for="cEmail">Email <span class="opc">(opcional)</span></label><input id="cEmail" type="email" autocomplete="email" placeholder="tu@correo.es"></div>
+          </div>
+          <div class="acciones">
+            <button class="btn btn-osc" id="btnVer" type="button">Ver presupuesto en PDF</button>
+            <button class="btn btn-nivel" id="btnVisita" type="button">Quiero la visita gratis</button>
+            <button class="btn btn-linea-osc" id="btnWa" type="button">Mandármelo por WhatsApp</button>
+          </div>
+          <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <aside class="ticket" id="ticket" aria-label="Resumen del presupuesto">
+        <div class="ticket-in">
+          <div class="ticket-h"><span>Tu presupuesto</span><span class="ticket-num" id="tNum"></span></div>
+          <div class="ticket-vacio" id="tVacio">
+            <svg viewBox="0 0 100 100" width="56" height="56" aria-hidden="true"><line x1="50" y1="0" x2="50" y2="33" stroke="#8D969E" stroke-width="3.2"/><rect x="45" y="31" width="10" height="7.5" rx="1.2" fill="#8D969E"/><path d="M39 38H61L69.5 51L50 82L30.5 51Z" fill="#8D969E"/></svg>
+            <p>Elige un trabajo y aquí verás el precio al momento.</p>
+          </div>
+          <ul class="ticket-l" id="tLineas"></ul>
+          <div class="ticket-tot" id="tTot" hidden>
+            <div class="tt-fila"><span>Base</span><span id="tBase"></span></div>
+            <div class="tt-fila"><span id="tIvaL">IVA</span><span id="tIva"></span></div>
+            <div class="tt-total"><span>Total</span><strong id="tTotal"></strong></div>
+            <p class="tt-horq">Entre <b id="tDesde"></b> y <b id="tHasta"></b> según lo que veamos al medir.</p>
+            <p class="tt-plazo" id="tPlazo"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="barra-movil" id="barraMovil" hidden>
+    <div><small>Total con IVA</small><strong id="bmTotal">0 €</strong></div>
+    <a href="#paso3" class="btn btn-nivel btn-sm">Ver presupuesto</a>
+  </div>
+</section>
+
+<!-- ═════════ CÓMO TRABAJO ═════════ -->
+<section class="sec" id="como">
+  <div class="wrap">
+    <header class="sec-h">
+      <p class="eyebrow">Cómo trabajo</p>
+      <h2>De tu sofá a la pared terminada, en cuatro pasos</h2>
+    </header>
+    <ol class="pasos-obra">
+      <li><span class="po-n">01</span><h3>Calculas aquí</h3><p>Tienes tu precio en un minuto, desglosado y con lo que lleva cada cosa. Sin compromiso.</p></li>
+      <li><span class="po-n">02</span><h3>Voy a medir, gratis</h3><p>Miro la obra, confirmo medidas y te cierro el precio por escrito. Si cambia algo, te lo explico.</p></li>
+      <li><span class="po-n">03</span><h3>Obra limpia</h3><p>Protejo suelos y muebles, recojo cada día y me llevo los restos. El pladur es obra en seco: sin escombro.</p></li>
+      <li><span class="po-n">04</span><h3>Repaso y garantía</h3><p>Repasamos juntos cada pared con el nivel. Dos años de garantía y una etiqueta con la fecha dentro del registro.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═════════ PREGUNTAS ═════════ -->
+<section class="sec sec-placa" id="preguntas">
+  <div class="wrap faq-grid">
+    <header class="sec-h">
+      <p class="eyebrow">Preguntas</p>
+      <h2>Lo que todo el mundo pregunta</h2>
+      <p>¿Tienes otra duda? Escríbeme por WhatsApp y te contesto el mismo día.</p>
+    </header>
+    <div class="faq">
+      <details><summary>¿El precio de la web es el definitivo?</summary><p>Es el precio con las medidas que tú has puesto. Voy a medir gratis y te lo confirmo por escrito; normalmente se queda dentro de la horquilla que te da la web. Si algo cambia (una medida, una tubería que no se veía), te lo digo antes de empezar.</p></details>
+      <details><summary>¿Cuánto se tarda?</summary><p>Un tabique de una habitación normal se hace en uno o dos días; un techo de un salón, en dos o tres. La web te calcula los días de trabajo según lo que pidas. Si lo quieres pintado, súmale un día para que seque la pasta.</p></details>
+      <details><summary>¿Se ensucia mucho la casa?</summary><p>Muy poco. El pladur es «obra en seco»: no hay ladrillos ni cemento. Cubro suelos y muebles, el polvo del lijado se aspira y cada día dejo la zona recogida.</p></details>
+      <details><summary>¿Puedo colgar la tele o un mueble en una pared de pladur?</summary><p>Sí. Si me lo dices antes, pongo refuerzos dentro de la pared justo donde vaya a ir. Para muebles pesados (cocina, librerías) recomiendo el tabique reforzado de doble placa.</p></details>
+      <details><summary>¿Sirve para baños y cocinas?</summary><p>Sí, con placa hidrófuga (la de cartón verde), que aguanta la humedad. En zonas de ducha se impermeabiliza antes de alicatar.</p></details>
+      <details><summary>¿Por qué me sale con IVA del 10 %?</summary><p>Las reformas en una vivienda particular terminada hace más de dos años pueden llevar IVA reducido del 10 %, siempre que los materiales no pasen del 40 % del precio. En la visita lo confirmamos.</p></details>
+      <details><summary>¿Haces factura?</summary><p>Siempre. Presupuesto por escrito antes de empezar y factura al terminar.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CONTACTO ═════════ -->
+<section class="contacto" id="contacto">
+  <div class="wrap contacto-in">
+    <div>
+      <p class="eyebrow eyebrow-osc">Contacto</p>
+      <h2>¿Lo hablamos?</h2>
+      <p class="contacto-sub">Trabajo en <span class="js-zona">Fernán Núñez y toda la Campiña de Córdoba</span>. Te contesto el mismo día.</p>
+      <div class="hero-cta">
+        <a class="btn btn-nivel btn-lg js-tel" href="#">Llamar al <span class="js-telefono">600 000 000</span></a>
+        <a class="btn btn-linea btn-lg js-wa" href="#">WhatsApp</a>
+      </div>
+    </div>
+    <dl class="contacto-datos">
+      <div><dt>Teléfono</dt><dd class="js-telefono">600 000 000</dd></div>
+      <div><dt>Email</dt><dd class="js-email">hola@aplomopladur.es</dd></div>
+      <div><dt>Horario</dt><dd class="js-horario">Lunes a viernes, 8:00 a 18:00</dd></div>
+      <div><dt>Zona</dt><dd>Sin desplazamiento hasta 15 km. Más lejos, lo verás en tu presupuesto.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="wrap pie-in">
+    <img src="img/aplomo-horizontal-color-oscuro-sin-fondo.svg" alt="APLOMO" width="170" height="29">
+    <p>Pladur® es una marca registrada de su titular. Trabajamos con placa de yeso laminado de primeras marcas.</p>
+    <p><a href="panel.html">Acceso profesional</a> · Web de <a href="https://puntozerosl.es" rel="noopener">PuntoZero</a></p>
+  </div>
+</footer>
+
+<dialog class="dlg" id="dlgDoc" aria-label="Presupuesto">
+  <div class="dlg-barra">
+    <button class="btn btn-nivel btn-sm" id="dlgPrint" type="button">Guardar PDF / Imprimir</button>
+    <button class="btn btn-linea-osc btn-sm" id="dlgWa" type="button">Enviar por WhatsApp</button>
+    <button class="dlg-x" id="dlgClose" type="button" aria-label="Cerrar">×</button>
+  </div>
+  <div class="dlg-cuerpo" id="dlgCuerpo"></div>
+</dialog>
+
+<div id="print-root" aria-hidden="true"></div>
+
+<script src="tarifas.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
