@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="CGA Finanz">
+<title>Palacio Ducal de Fernán Núñez · Maqueta 3D</title>
+<meta name="description" content="Recorre en 3D el Palacio Ducal de Fernán Núñez, la Plaza de Armas y el Ayuntamiento, y descubre dónde está cada estancia según el plano de 1783.">
+<meta name="theme-color" content="#8C2A22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:ital,wght@0,400;0,600;0,700;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%238C2A22%22/%3E%3Ccircle cx=%2216%22 cy=%2214%22 r=%225.5%22 fill=%22none%22 stroke=%22%23FBF9F4%22 stroke-width=%222.4%22/%3E%3Crect x=%2210%22 y=%2222%22 width=%2212%22 height=%222.4%22 fill=%22%23FBF9F4%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilos.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body data-modo="exterior">
+
+<section class="escena" aria-label="Maqueta del palacio">
+  <div id="lienzo" role="img" aria-label="Maqueta 3D del Palacio Ducal. Usa el índice de estancias para recorrerla con el teclado."></div>
+
+  <header class="barra">
+    <a class="marca" href="#" data-inicio>Palacio Ducal <em>de Fernán Núñez</em></a>
+    <div class="modo" role="group" aria-label="Tipo de vista">
+      <button type="button" data-modo="exterior" aria-pressed="true">Exterior</button>
+      <button type="button" data-modo="plano" aria-pressed="false">Plano de 1783</button>
+    </div>
+  </header>
+
+  <nav class="indice" aria-label="Estancias del recorrido">
+    <ol id="indice"></ol>
+  </nav>
+
+  <aside class="ficha" id="ficha" aria-live="polite"></aside>
+
+  <p class="ayuda" id="ayuda">Arrastra para girar el palacio. Pellizca o usa la rueda para acercarte.</p>
+  <div class="carga" id="carga"><span>Levantando el palacio…</span></div>
+</section>
+
+<main>
+  <section class="historia" aria-labelledby="t-historia">
+    <div class="historia-cab">
+      <h2 id="t-historia">Seis siglos en el mismo solar</h2>
+      <p>De torre defensiva a castillo, de palacio mudéjar a barroco y, por fin, al palacio neoclásico que el VI conde dibujó con sus propias manos.</p>
+      <figure>
+        <img src="img/grabado-palacio.jpg" alt="Grabado del palacio visto desde la Alameda, con las caballerizas, las escuelas, el mesón, el patio de oficios y el jardín" loading="lazy" width="800" height="581">
+        <figcaption>El palacio visto desde la Alameda, grabado de Palomino sobre dibujo de Mariani (siglo XVIII).</figcaption>
+      </figure>
+    </div>
+    <ol class="linea">
+      <li><time>Siglo XIII</time><p>Tras la conquista, la primitiva torre de Fernán Núñez se convierte en castillo.</p></li>
+      <li><time>Siglo XVI</time><p>Con la toma de Granada pierde su papel defensivo y se transforma en un palacio mudéjar.</p></li>
+      <li><time>1679</time><p>El agua se desvía a los nuevos molinos y el huerto del palacio pasa a ser un jardín de recreo.</p></li>
+      <li><time>1711</time><p>El III conde, Francisco Gutiérrez de los Ríos, que había ampliado la casa hasta hacerla un palacio barroco, trae desde Madrid su colección para decorarla.</p></li>
+      <li><time>1755</time><p>El terremoto de Lisboa daña el edificio y abre la puerta a reformarlo por completo.</p></li>
+      <li><time>1783</time><p>El VI conde, Carlos José Gutiérrez de los Ríos, proyecta él mismo el palacio neoclásico, uno de los primeros de Andalucía. La capilla se acaba en 1785.</p></li>
+      <li><time>1786</time><p>Vicente Mariani dibuja el palacio y su jardín.</p></li>
+      <li><time>1983</time><p>El palacio se dona al Ayuntamiento y el conjunto se declara Histórico-Artístico.</p></li>
+      <li><time>1992</time><p>Se recupera el jardín a partir del dibujo de Mariani.</p></li>
+    </ol>
+  </section>
+
+  <section class="visita" aria-labelledby="t-visita">
+    <h2 id="t-visita">Visitar el palacio</h2>
+    <div class="visita-datos">
+      <div>
+        <h3>Dónde está</h3>
+        <p>Plaza de Armas, Fernán Núñez (Córdoba).</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=Palacio+Ducal+Fern%C3%A1n+N%C3%BA%C3%B1ez" target="_blank" rel="noopener">Ver en el mapa</a></p>
+      </div>
+      <div>
+        <h3>Visitas</h3>
+        <p>Para concertar una visita, llama al Ayuntamiento.</p>
+        <p><a href="tel:+34957380087">957 380 087</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p>Propuesta de web de <a href="https://cgafinanz.es/">CGA Finanz</a> para el Ayuntamiento de Fernán Núñez; no es la web oficial del Ayuntamiento. La maqueta es una interpretación hecha a partir de fotografías actuales, de la ortofoto y del plano de 1783; la situación de cada estancia sigue ese plano y conviene revisarla con el archivo municipal.</p>
+  <p>Plano, grabado y datos históricos: web del Ayuntamiento de Fernán Núñez. Planta y número de plantas de los edificios: Dirección General del Catastro. Parques e iglesias: © colaboradores de OpenStreetMap (ODbL). Ortofoto de referencia: PNOA, cedida por © Instituto Geográfico Nacional (CC BY 4.0).</p>
+</footer>
+
+<noscript><p class="sin-3d">Esta maqueta necesita JavaScript activado.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
