@@ -236,7 +236,11 @@ def pagina(p):
     <svg class="pie-logo" viewBox="0 0 1100 530" role="img" aria-label="CGA Finanz"><use href="#logo"/></svg>
     <p class="pie-lema">Colaboración · Gestión · Asesoramiento</p>
     <nav class="pie-links" aria-label="Legal"><a href="/legal.html#aviso-legal">Aviso legal</a><a href="/legal.html#privacidad">Privacidad</a><a href="/legal.html#cookies">Cookies</a></nav>
-    <p class="pie-redes"><a href="https://www.instagram.com/cgaf_es/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>@cgaf_es</a></p>
+    <p class="pie-redes">
+      <a href="https://www.instagram.com/cgaf_es/" target="_blank" rel="noopener" title="Instagram de CGA Finanz"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>@cgaf_es</a>
+      <a href="https://www.linkedin.com/company/cga-finanz/" target="_blank" rel="noopener" title="LinkedIn de CGA Finanz"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
+      <a href="https://g.page/r/CZDN6pGGDoLSEBM/review" target="_blank" rel="noopener" title="Déjanos tu opinión en Google"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>Opiniones en Google</a>
+    </p>
     <p class="pie-copy">© <span id="y">2026</span> CGA Finanz</p>
   </div>
 </footer>

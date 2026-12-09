@@ -225,6 +225,7 @@ em{ font-style:normal; color:var(--naranja) }
 .pie-lema{ font-family:var(--titulo); font-size:.78rem; letter-spacing:.2em; text-transform:uppercase }
 .pie-links{ display:flex; flex-wrap:wrap; gap:8px 22px }
 .pie-links a{ color:#fff; text-underline-offset:4px; padding:6px 0 }
+.pie-redes{ display:flex; flex-wrap:wrap; gap:8px 22px; justify-content:flex-start }
 .pie-redes a{ color:#fff; display:inline-flex; align-items:center; gap:8px; padding:6px 0; text-underline-offset:4px }
 .pie-redes .ico{ width:20px; height:20px }
 @media (min-width:860px){
