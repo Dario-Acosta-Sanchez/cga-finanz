@@ -378,6 +378,131 @@
     clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 2200);
   }
 
+  /* ── Galería de obras y reproducción en pantalla ── */
+  (function () {
+    var galeria = $('#obras');
+    var visor = $('#obrasDialogo');
+    if (!galeria || !visor) return;
+
+    var video = $('.obra-video', galeria);
+    var movimiento = matchMedia('(prefers-reduced-motion: reduce)');
+    var visible = false;
+
+    function ajustarVideo() {
+      if (visible && !document.hidden && !movimiento.matches && !visor.open) {
+        video.play().catch(function () { /* Los controles permiten reproducirlo manualmente. */ });
+      } else {
+        video.pause();
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observador = new IntersectionObserver(function (entradas) {
+        visible = entradas[entradas.length - 1].isIntersecting;
+        if (!movimiento.matches || !visible) ajustarVideo();
+      });
+      observador.observe(video);
+      movimiento.addEventListener('change', ajustarVideo);
+      document.addEventListener('visibilitychange', ajustarVideo);
+    }
+
+    if (!visor.showModal) return;
+    var enlaces = $$('.obra-abrir', galeria);
+    var contenido = $('.obras-contenido', visor);
+    var pie = $('.obras-pie', visor);
+    var cerrar = $('.obras-cerrar', visor);
+    var anterior = $('.obras-anterior', visor);
+    var siguiente = $('.obras-siguiente', visor);
+    var indice = 0;
+    var activador;
+    var toque;
+    var pulsacionFuera = false;
+
+    function limpiarContenido() {
+      var videoVisor = $('video', contenido);
+      if (videoVisor) videoVisor.pause();
+      contenido.replaceChildren();
+    }
+
+    function mostrar(posicion) {
+      indice = (posicion + enlaces.length) % enlaces.length;
+      var enlace = enlaces[indice];
+      var foto = $('picture', enlace);
+      var medio = (foto || video).cloneNode(true);
+      limpiarContenido();
+      if (foto) {
+        $('img', medio).loading = 'eager';
+      } else {
+        medio.classList.remove('obra-video');
+        medio.setAttribute('aria-describedby', pie.id);
+      }
+      contenido.appendChild(medio);
+      pie.textContent = $('figcaption', enlace.closest('figure')).textContent;
+    }
+
+    enlaces.forEach(function (enlace, posicion) {
+      enlace.setAttribute('aria-haspopup', 'dialog');
+      enlace.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        activador = enlace;
+        visor.showModal();
+        video.pause();
+        mostrar(posicion);
+      });
+    });
+
+    anterior.addEventListener('click', function () { mostrar(indice - 1); });
+    siguiente.addEventListener('click', function () { mostrar(indice + 1); });
+    cerrar.addEventListener('click', function () { visor.close(); });
+    visor.addEventListener('close', function () {
+      if (visor.open) return;
+      limpiarContenido();
+      toque = null;
+      activador.focus({ preventScroll: true });
+      ajustarVideo();
+    });
+    visor.addEventListener('pointerdown', function (e) { pulsacionFuera = e.target === visor; });
+    visor.addEventListener('click', function (e) {
+      if (!pulsacionFuera || e.target !== visor) return;
+      var limites = visor.getBoundingClientRect();
+      if (e.clientX < limites.left || e.clientX >= limites.right ||
+          e.clientY < limites.top || e.clientY >= limites.bottom) visor.close();
+    });
+
+    visor.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') {
+        if (e.shiftKey && document.activeElement === cerrar) {
+          e.preventDefault();
+          siguiente.focus();
+        } else if (!e.shiftKey && document.activeElement === siguiente) {
+          e.preventDefault();
+          cerrar.focus();
+        }
+      } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.tagName !== 'VIDEO') {
+        e.preventDefault();
+        mostrar(indice + (e.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+
+    contenido.addEventListener('touchstart', function (e) {
+      toque = null;
+      if (e.touches.length !== 1) return;
+      var inicio = e.touches[0];
+      if (e.target.tagName === 'VIDEO' && inicio.clientY > e.target.getBoundingClientRect().bottom - 56) return;
+      toque = inicio;
+    }, { passive: true });
+    contenido.addEventListener('touchend', function (e) {
+      if (!toque) return;
+      var fin = e.changedTouches[0];
+      var dx = fin.clientX - toque.clientX;
+      var dy = fin.clientY - toque.clientY;
+      toque = null;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(indice + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    contenido.addEventListener('touchcancel', function () { toque = null; });
+  })();
+
   /* ── Plomada de la portada: oscila y se queda quieta, a plomo (animación CSS) ── */
   (function () {
     var svg = $('#plomoSvg'), ok = $('#plomoOk');

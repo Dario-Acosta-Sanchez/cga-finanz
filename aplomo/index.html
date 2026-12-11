@@ -26,6 +26,7 @@
     <a href="#arriba" class="cab-logo" aria-label="APLOMO, inicio"><img src="img/aplomo-horizontal-color-oscuro-sin-fondo.svg" alt="APLOMO · Pladur, techos y aislamiento" width="214" height="37"></a>
     <nav class="cab-nav" aria-label="Secciones">
       <a href="#servicios">Trabajos</a>
+      <a href="#obras">Obras</a>
       <a href="#por-dentro">Por dentro</a>
       <a href="#como">Cómo trabajo</a>
       <a href="#preguntas">Preguntas</a>
@@ -91,6 +92,78 @@
       <p>Pulsa cualquiera y te lleva directo a calcular su precio. Precios orientativos sin IVA.</p>
     </header>
     <div class="servicios" id="listaServicios"></div>
+  </div>
+</section>
+
+<!-- ═════════ OBRAS REALES ═════════ -->
+<section class="sec" id="obras">
+  <div class="wrap">
+    <header class="sec-h">
+      <p class="eyebrow">Obras reales</p>
+      <h2>Trabajos hechos, no fotos de catálogo</h2>
+      <p>Así quedan las obras antes de pintar: juntas tratadas, techos a nivel y cada placa en su sitio.</p>
+    </header>
+    <div class="obras-grid">
+      <figure class="obra">
+        <a class="obra-media obra-abrir" href="img/obras/obra-01.jpg" aria-label="Ampliar foto del aislamiento de la nave" aria-describedby="obra-pie-01">
+          <picture>
+            <source type="image/webp" srcset="img/obras/obra-01.webp">
+            <img src="img/obras/obra-01.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Lana mineral bajo la cubierta de una nave y hastial de placa con un ojo de buey">
+          </picture>
+          <span class="obra-ampliar" aria-hidden="true">↗</span>
+        </a>
+        <figcaption id="obra-pie-01">Nave: aislamiento de cubierta con lana mineral y hastial en placa</figcaption>
+      </figure>
+      <figure class="obra obra-vertical">
+        <a class="obra-media obra-abrir" href="img/obras/obra-02.jpg" aria-label="Ampliar foto de la distribución interior" aria-describedby="obra-pie-02">
+          <picture>
+            <source type="image/webp" srcset="img/obras/obra-02.webp">
+            <img src="img/obras/obra-02.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Tabiques de placa de yeso junto a un cuarto revestido con placa hidrófuga verde">
+          </picture>
+          <span class="obra-ampliar" aria-hidden="true">↗</span>
+        </a>
+        <figcaption id="obra-pie-02">Distribución interior con cuarto húmedo en placa hidrófuga</figcaption>
+      </figure>
+      <figure class="obra obra-vertical">
+        <a class="obra-media obra-abrir" href="img/obras/obra-03.jpg" aria-label="Ampliar foto del techo del centro sanitario" aria-describedby="obra-pie-03">
+          <picture>
+            <source type="image/webp" srcset="img/obras/obra-03.webp">
+            <img src="img/obras/obra-03.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Sala amplia con difusores de climatización y focos encastrados en el techo continuo">
+          </picture>
+          <span class="obra-ampliar" aria-hidden="true">↗</span>
+        </a>
+        <figcaption id="obra-pie-03">Techo continuo con clima e iluminación integrados en centro sanitario</figcaption>
+      </figure>
+      <figure class="obra obra-vertical">
+        <div class="obra-media">
+          <video class="obra-video" src="img/obras/obra-nave.mp4" width="480" height="856" muted loop playsinline preload="none" poster="img/obras/obra-nave-poster.jpg" controls aria-label="Recorrido por la nave, sin audio" aria-describedby="obra-pie-video"></video>
+          <a class="obra-abrir obra-abrir-video" href="img/obras/obra-nave.mp4" aria-label="Ampliar vídeo" aria-describedby="obra-pie-video">
+            <span class="obra-ampliar" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <figcaption id="obra-pie-video">Nave industrial: trasdosado y falso techo</figcaption>
+      </figure>
+      <figure class="obra">
+        <a class="obra-media obra-abrir" href="img/obras/obra-04.jpg" aria-label="Ampliar foto del techo de cocina" aria-describedby="obra-pie-04">
+          <picture>
+            <source type="image/webp" srcset="img/obras/obra-04.webp">
+            <img src="img/obras/obra-04.jpg" width="1400" height="1284" loading="lazy" decoding="async" alt="Techo de cocina escalonado con tabicas de placa de yeso y una tapa de registro">
+          </picture>
+          <span class="obra-ampliar" aria-hidden="true">↗</span>
+        </a>
+        <figcaption id="obra-pie-04">Techo de cocina a dos niveles con tabicas y registro</figcaption>
+      </figure>
+      <figure class="obra obra-ancha">
+        <a class="obra-media obra-abrir" href="img/obras/obra-05.jpg" aria-label="Ampliar foto del mueble de salón" aria-describedby="obra-pie-05">
+          <picture>
+            <source type="image/webp" srcset="img/obras/obra-05.webp">
+            <img src="img/obras/obra-05.jpg" width="1400" height="904" loading="lazy" decoding="async" alt="Mueble de televisión de placa de yeso con dos huecos redondos y un foseado para LED en el techo">
+          </picture>
+          <span class="obra-ampliar" aria-hidden="true">↗</span>
+        </a>
+        <figcaption id="obra-pie-05">Mueble de salón en placa con huecos circulares y foseado LED</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -299,6 +372,20 @@
     <p><a href="panel.html">Acceso profesional</a> · Web de <a href="https://puntozerosl.es" rel="noopener">PuntoZero</a></p>
   </div>
 </footer>
+
+<dialog class="obras-dialogo" id="obrasDialogo" aria-label="Galería de obras reales">
+  <div class="obras-barra">
+    <button class="obras-control obras-cerrar" type="button" aria-label="Cerrar galería" autofocus>×</button>
+  </div>
+  <figure class="obras-vista">
+    <div class="obras-contenido"></div>
+    <figcaption class="obras-pie" id="obrasVisorPie" aria-live="polite" aria-atomic="true"></figcaption>
+  </figure>
+  <div class="obras-barra obras-navegacion">
+    <button class="obras-control obras-anterior" type="button" aria-label="Obra anterior">←</button>
+    <button class="obras-control obras-siguiente" type="button" aria-label="Obra siguiente">→</button>
+  </div>
+</dialog>
 
 <dialog class="dlg" id="dlgDoc" aria-label="Presupuesto">
   <div class="dlg-barra">
