@@ -187,6 +187,7 @@ def pagina(p):
     <div class="ctas">
       <a href="tel:{TEL}" class="btn btn-accent btn-lg" data-tel><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Llámanos</a>
       <a href="{WA}" class="btn btn-line-light btn-lg" data-wa><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      <a href="/cita/" class="btn btn-line-light btn-lg"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Pide cita</a>
     </div>
   </div>
 </section>
@@ -255,7 +256,7 @@ for p in PAGINAS:
     d = RAIZ / p['slug']; d.mkdir(exist_ok=True)
     (d / 'index.html').write_text(pagina(p))
 
-urls = [('/', HOY)] + [(f"/{p['slug']}/", HOY) for p in PAGINAS] + [('/seguros/', '2026-12-04')]
+urls = [('/', HOY)] + [(f"/{p['slug']}/", HOY) for p in PAGINAS] + [('/seguros/', '2026-12-04'), ('/cita/', '2026-12-11')]
 (RAIZ / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                   + ''.join(f'  <url><loc>{URL}{u}</loc><lastmod>{m}</lastmod></url>\n' for u, m in urls) + '</urlset>\n')
 print('Generadas:', ', '.join(p['slug'] for p in PAGINAS))
