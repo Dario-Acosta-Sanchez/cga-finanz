@@ -4,6 +4,7 @@
 const CONFIG = {
   telefono: '646 81 85 54',   // se muestra tal cual
   whatsapp: '34646818554',   // solo cifras con prefijo
+  fijo: '857 70 02 32',       // teléfono fijo de la oficina
   email: 'cgaespain@gmail.com',
 };
 
@@ -22,7 +23,8 @@ if (CONFIG.whatsapp) {
 
 // Datos visibles en la sección de contacto
 const pintar = (clave, html) => { const dd = document.querySelector(`[data-txt="${clave}"]`); if (dd) dd.innerHTML = html; };
-if (CONFIG.telefono) pintar('telefono', `<a href="tel:+34${soloCifras(CONFIG.telefono).replace(/^34/, '')}">${CONFIG.telefono}</a>`);
+if (CONFIG.telefono) pintar('telefono', `<a href="tel:+34${soloCifras(CONFIG.telefono).replace(/^34/, '')}">${CONFIG.telefono}</a>`
+  + (CONFIG.fijo ? ` (móvil)<br><a href="tel:+34${soloCifras(CONFIG.fijo)}">${CONFIG.fijo}</a> (fijo)` : ''));
 if (CONFIG.whatsapp) pintar('whatsapp', `<a href="https://wa.me/${soloCifras(CONFIG.whatsapp)}" target="_blank" rel="noopener">${CONFIG.telefono}</a>`);
 if (CONFIG.email) pintar('email', `<a href="mailto:${CONFIG.email}">${CONFIG.email}</a>`);
 

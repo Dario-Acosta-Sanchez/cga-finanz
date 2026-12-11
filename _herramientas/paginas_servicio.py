@@ -224,6 +224,7 @@ def pagina(p):
     <p class="lead">Te atiende Martín, en la oficina de Fernán Núñez.</p></div>
     <dl class="datos">
       <div><dt><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Teléfono y WhatsApp</dt><dd><a href="tel:{TEL}">{TEL_TXT}</a></dd></div>
+      <div><dt><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Teléfono fijo</dt><dd><a href="tel:+34857700232">857 70 02 32</a></dd></div>
       <div><dt><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Dirección</dt><dd>Calle La Feria, 25, Bajo<br>14520 Fernán Núñez (Córdoba)</dd></div>
       <div><dt><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Horario</dt><dd>Lunes a jueves: 9:30–13:30 y 17:00–19:30<br>Viernes: 9:30–13:30</dd></div>
     </dl>
