@@ -11,7 +11,10 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const REDUCIDO = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const esMovil = () => matchMedia('(max-width: 760px)').matches;
+const vistaMovil = matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 950px) and (max-height: 600px)');
+const esMovil = () => vistaMovil.matches;
+// La calidad se elige al crear el motor, también si se abre con el móvil en horizontal.
+const calidadMovil = esMovil() || matchMedia('(pointer: coarse)').matches;
 const ESC = 40.6 / 492;
 const pxX = (px) => (px - 285) * ESC;
 const pxZ = (py) => (py - 400) * ESC;
@@ -37,14 +40,14 @@ const SECCIONES = [
     pin: [-27.4, 12.8, 18.8], vista: { pos: [12, 13, 26], obj: [-27, 5.5, 18.5] } },
   { id: 'zaguan', titulo: 'El zaguán', modo: 'plano', rect: [275, 300, 325, 400], plano: '1',
     texto: ['La entrada desde la plaza, bajo el balcón. Es un paso cubierto que lleva hacia el interior y la escalera principal.'] },
-  { id: 'capilla', titulo: 'La capilla de Santa Escolástica', modo: 'plano', rect: [50, 300, 152, 400], plano: '5',
-    texto: ['Se construyó entre 1783 y 1785 y fue lo primero que se terminó de la reforma neoclásica. Es el espacio de mayor interés de todo el edificio.',
+  { id: 'capilla', titulo: 'Capilla de Santa Escolástica', modo: 'plano', rect: [50, 300, 152, 400], plano: '5',
+    texto: ['Se construyó entre 1783 y 1785 y fue lo primero que se terminó de la reforma neoclásica. El Ayuntamiento la destaca como la estancia de mayor interés del palacio.',
             'En el plano ocupa el extremo de la fachada, bajo la torre de poniente.'] },
   { id: 'administrador', titulo: 'La sala del administrador', modo: 'plano', rect: [172, 300, 266, 400], plano: '3',
     texto: ['Junto a la capilla, en la crujía que da a la plaza.',
             'Tras la muerte del VI conde, el palacio funcionó sobre todo como sede administrativa de la casa, hasta que se donó al Ayuntamiento en 1983.'] },
-  { id: 'archivo', titulo: 'El archivo', modo: 'plano', rect: [330, 350, 438, 400], plano: '22',
-    texto: ['Guarda buena parte de la historia del mayorazgo de Fernán Núñez hasta 1983: un fondo documental excepcional con la memoria de todo un pueblo.',
+  { id: 'archivo', titulo: 'Archivo del palacio', modo: 'plano', rect: [330, 350, 438, 400], plano: '22',
+    texto: ['El fondo reúne documentos del mayorazgo hasta 1983 y conserva parte de la memoria de Fernán Núñez.',
             'En el plano de 1783 está al otro lado del zaguán.'] },
   { id: 'escalera', titulo: 'La escalera palatina', modo: 'plano', rect: [282, 205, 352, 247], plano: '25 y 26',
     texto: ['La escalera principal sube desde el centro del palacio, justo detrás del zaguán.',
@@ -54,11 +57,11 @@ const SECCIONES = [
   { id: 'alcoba', titulo: 'La alcoba', modo: 'plano', rect: [415, 98, 485, 120], plano: '39',
     texto: ['En la crujía trasera, la que mira al jardín y queda lejos del ruido de la plaza.'] },
   { id: 'galeria', titulo: 'La galería', modo: 'plano', rect: [82, 40, 292, 82], plano: '44 a 50',
-    texto: ['Una hilera de salas a lo largo de la fachada del jardín.',
-            'El palacio conserva piezas de la colección que el III conde trajo de Madrid en 1711; el VI conde mandó restaurar muchas y compró otras en Inglaterra.'] },
+    texto: ['Una hilera de salas a lo largo de la fachada del jardín.'] },
   { id: 'jardin', titulo: 'El jardín', modo: 'exterior',
     texto: ['Está detrás del palacio y baja en terrazas: junto a la fachada, los parterres con una fuente y las palmeras; luego una baranda blanca con pilares, una escalera de ladrillo y, abajo, el jardín grande con naranjos y una fuente redonda en el centro.',
-            'Es el jardín palatino nobiliario más antiguo de la provincia de Córdoba: fue huerto, desde 1679 jardín de recreo y en 1992 se recuperó a partir de un dibujo de Vicente Mariani de 1786.'],
+            'Es el jardín palatino nobiliario más antiguo de la provincia de Córdoba. El agua abastecía al palacio y a los molinos de pan. Desde 1679 se desvió para transformar el huerto en un jardín de recreo de inspiración cortesana. El VI conde incorporó influencias inglesas a finales del siglo XVIII.',
+            'El jardín actual se recuperó en 1992 a partir del dibujo idealizado que hizo Vicente Mariani en 1786.'],
     pin: [13.5, 1.2, -68.8], vista: { pos: [17, 17, -104], obj: [9, -1, -50] } },
 ];
 for (const s of SECCIONES) {
@@ -70,9 +73,9 @@ for (const s of SECCIONES) {
 
 // ── Motor ────────────────────────────────────────────────────────────────
 const cont = document.getElementById('lienzo');
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
+const renderer = new THREE.WebGLRenderer({ antialias: !calidadMovil, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, calidadMovil ? 1.5 : 2));
+renderer.shadowMap.enabled = !calidadMovil;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 cont.appendChild(renderer.domElement);
@@ -92,13 +95,23 @@ controls.maxDistance = 360;
 controls.minPolarAngle = 0.12;
 controls.maxPolarAngle = Math.PI * 0.475;
 controls.screenSpacePanning = false;
+controls.touches.ONE = null;
+controls.touches.TWO = THREE.TOUCH.DOLLY_ROTATE;
+// OrbitControls fija touch-action: none al conectarse.
+renderer.domElement.style.touchAction = 'pan-y';
+function reservarGestoDoble(e) {
+  if (e.touches.length > 1 && e.cancelable) e.preventDefault();
+}
+for (const tipo of ['touchstart', 'touchmove']) {
+  renderer.domElement.addEventListener(tipo, reservarGestoDoble, { passive: false });
+}
 
 scene.add(new THREE.HemisphereLight(0xdde8f2, 0xb49d80, 1.15));
 const sol = new THREE.DirectionalLight(0xffe2c0, 2.7);
 sol.position.set(-90, 110, 95);
 sol.target.position.set(0, 0, -10);
-sol.castShadow = true;
-sol.shadow.mapSize.setScalar(esMovil() ? 2048 : 4096);
+sol.castShadow = !calidadMovil;
+sol.shadow.mapSize.setScalar(4096);
 Object.assign(sol.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, near: 20, far: 420 });
 sol.shadow.bias = -0.0005;
 sol.shadow.normalBias = 0.08;
@@ -219,7 +232,7 @@ const texPretil = lienzo(256, 92, (g, w, h) => {
   g.fillStyle = '#f1ede4'; g.beginPath();
   g.moveTo(2.7 * m, Y(0.92)); g.lineTo(2.95 * m, Y(0.65)); g.lineTo(2.7 * m, Y(0.38)); g.lineTo(2.45 * m, Y(0.65)); g.fill();
 });
-const texPlano = new THREE.TextureLoader().load('img/plano-1783.jpg');
+const texPlano = new THREE.TextureLoader().load('img/plano-1783.jpg', solicitarRender);
 texPlano.colorSpace = THREE.SRGBColorSpace;
 texPlano.anisotropy = 8;
 
@@ -636,14 +649,27 @@ function alturaDe(e, pisos) {
 function hash(a) { let h = 2166136261; for (let i = 0; i < a.length; i += 3) h = Math.imul(h ^ a[i], 16777619); return (h >>> 0) / 4294967296; }
 const enPlano = (x, z) => x > -23.6 && x < 39.2 && z > -33 && z < 0.5; // lo que tapa el plano de 1783
 
-function pueblo(datos) {
+async function pueblo(datos) {
   const frentes = [];
+  let limite = performance.now() + 8;
   for (const ed of datos.edificios) {
+    if (performance.now() >= limite) {
+      await new Promise((resolver) => setTimeout(resolver, 0));
+      limite = performance.now() + 8;
+    }
     const pisos = ed.p;
     if (pisos <= 0) continue;
+    const planta = ed.a[0];
+    let cx = 0, cz = 0;
+    for (let i = 0; i < planta.length; i += 2) { cx += planta[i]; cz += planta[i + 1]; }
+    cx /= planta.length * 5;
+    cz /= planta.length * 5;
+    const distancia = Math.hypot(cx, cz);
+    const casaMovil = calidadMovil && !ed.ay && ed.e !== 'r' && ed.e !== 'i';
+    if (casaMovil && distancia > 250) continue;
+    const simplificada = casaMovil && distancia > 145;
     const anillos = ed.a.map((r) => { const o = []; for (let i = 0; i < r.length; i += 2) o.push([r[i] / 10, r[i + 1] / 10]); return o; });
     const ext = anillos[0];
-    let cx = 0, cz = 0; for (const [x, z] of ext) { cx += x; cz += z; } cx /= ext.length; cz /= ext.length;
     const grupo = ed.e === 'r' && enPlano(cx, cz) ? 'palacio' : 'pueblo';
     const H = alturaDe(ed.e, pisos);
     const est = ed.e;
@@ -672,7 +698,7 @@ function pueblo(datos) {
         if (est === 'i') { pared(malla(grupo, 'iglesia'), x0, z0, x1, z1, 0, H, nx, nz); continue; }
         if (cod > 0) { pared(malla(grupo, 'medianera'), x0, z0, x1, z1, Math.min(cod / 10, H), H, nx, nz); continue; }
         if (frente && k === 0 && i === frente.i) { pared(malla(grupo, 'almagra'), x0, z0, x1, z1, 0, H, nx, nz); pretil(grupo, x0, z0, x1, z1, nx, nz, H); continue; }
-        if (L < 1.6) { pared(malla(grupo, est === 'r' ? 'almagra' : 'casa'), x0, z0, x1, z1, 0, H, nx, nz); continue; }
+        if (simplificada || L < 1.6) { pared(malla(grupo, est === 'r' ? 'almagra' : 'casa'), x0, z0, x1, z1, 0, H, nx, nz); continue; }
         pared(malla(grupo, mb), x0, z0, x1, z1, 0, Math.min(baja, H), nx, nz, vano, baja);
         if (H > baja + 0.01) pared(malla(grupo, ma), x0, z0, x1, z1, baja, H, nx, nz, vano, alta);
         if (est === 'r') pretil(grupo, x0, z0, x1, z1, nx, nz, H);
@@ -873,24 +899,41 @@ function mallas(nombre) {
   const lista = { ...CUBOS[nombre] };
   for (const [k, M] of Object.entries(MALLAS[nombre])) (lista[k] ||= []).push(M.geometria());
   for (const [k, geos] of Object.entries(lista)) {
-    const g = mergeGeometries(geos, false);
+    const g = geos.length === 1 ? geos[0] : mergeGeometries(geos, false);
     const mesh = new THREE.Mesh(g, MAT[k]);
     mesh.castShadow = !['agua', 'albero', 'cesped', 'vidrio', 'adoquin', 'mosaico', 'parque', 'suelo', 'losa', 'tierra'].includes(k);
     mesh.receiveShadow = true;
     grupo.add(mesh);
   }
+  CUBOS[nombre] = {};
+  MALLAS[nombre] = {};
   return grupo;
 }
 
-const datos = await fetch('datos/pueblo.json').then((r) => r.json()).catch(() => null);
 palacio();
 jardin();
 plaza();
-if (datos) { pueblo(datos); parques(datos); }
 const edificio = mallas('palacio');
 const entornoG = mallas('pueblo');
-scene.add(edificio, entornoG);
 arboles(entornoG);
+ARBOLES.length = 0;
+scene.add(edificio, entornoG);
+
+async function cargarPueblo() {
+  const datos = await fetch('datos/pueblo.json')
+    .then((r) => r.ok ? r.json() : null)
+    .catch(() => null);
+  if (!datos) return;
+  await pueblo(datos);
+  parques(datos);
+  edificio.add(mallas('palacio'));
+  const entorno = mallas('pueblo');
+  arboles(entorno);
+  ARBOLES.length = 0;
+  entornoG.add(entorno);
+  CAJAS.push(...RED);
+  solicitarRender();
+}
 
 // Suelo de calles, con el hueco del jardín (que va más bajo)
 {
@@ -966,32 +1009,80 @@ function colocarPines() {
 }
 
 function fichaInicio() {
+  ficha.classList.remove('ficha-estancia', 'desplegada');
   ficha.innerHTML = `
     <h1>Palacio Ducal de Fernán Núñez</h1>
     <p>El VI conde de Fernán Núñez lo proyectó en 1783 haciendo él mismo de arquitecto. Gira la maqueta, acércate y toca los números para ver qué hay en cada parte.</p>
     <p class="solo-ancho">Alrededor está el pueblo tal como lo recoge el Catastro, cada casa con su planta y su altura. Con la vista <i>Plano de 1783</i> el palacio se vuelve transparente y aparece en el suelo el plano original.</p>
-    <div class="acciones"><button type="button" class="boton" data-ir="0">Empezar el recorrido</button></div>
+    <p class="ficha-cifras"><strong>2.713,52 m²</strong> · Conjunto Histórico-Artístico desde <strong>1983</strong></p>
+    <div class="acciones"><button type="button" class="boton" data-ir="0">Empezar el recorrido</button><a class="boton sec" href="#reservas">Reservar visita</a></div>
     <p class="discreto">Propuesta de <a href="https://cgafinanz.es/">CGA Finanz</a> para el Ayuntamiento de Fernán Núñez.</p>`;
 }
 function fichaSeccion(i) {
   const s = SECCIONES[i];
+  ficha.classList.add('ficha-estancia');
   ficha.innerHTML = `
-    <p class="paso">${i + 1} de ${SECCIONES.length}</p>
-    <h2>${s.titulo}</h2>
-    ${s.texto.map((t) => `<p>${t}</p>`).join('')}
-    ${s.plano ? `<p class="nota">En el plano de 1783 ${s.plano.includes(' ') ? 'son los números' : 'es el número'} ${s.plano}.</p>` : ''}
-    <div class="acciones">
-      <button type="button" class="boton sec" data-ir="${i - 1}" ${i === 0 ? 'disabled' : ''}>Anterior</button>
-      <button type="button" class="boton" data-ir="${i + 1}" ${i === SECCIONES.length - 1 ? 'disabled' : ''}>Siguiente</button>
+    <div class="ficha-asa" aria-hidden="true"></div>
+    <div class="ficha-cab">
+      <div>
+        <p class="paso">${i + 1} de ${SECCIONES.length}</p>
+        <h2 class="ficha-titulo">${s.titulo}</h2>
+        <h2 class="ficha-titulo-movil"><button type="button" class="ficha-pulsador" aria-expanded="false" aria-controls="ficha-cuerpo">${s.titulo}</button></h2>
+      </div>
+      <button type="button" class="ficha-cerrar" aria-label="Cerrar ficha y volver a la vista libre" data-cerrar>×</button>
     </div>
-    <p class="discreto"><button type="button" class="volver" data-inicio>Ver el palacio entero</button></p>`;
+    <div class="ficha-cuerpo" id="ficha-cuerpo">
+      ${s.texto.map((t) => `<p>${t}</p>`).join('')}
+      ${s.plano ? `<p class="nota">En el plano de 1783 ${s.plano.includes(' ') ? 'son los números' : 'es el número'} ${s.plano}.</p>` : ''}
+    </div>
+    <div class="acciones">
+      <button type="button" class="boton sec" data-paso="-1" data-ir="${i - 1}" aria-label="Anterior" ${i === 0 ? 'disabled' : ''}><span class="ficha-texto-nav">Anterior</span><span class="ficha-flecha" aria-hidden="true">‹</span></button>
+      <button type="button" class="boton" data-paso="1" data-ir="${i + 1}" aria-label="Siguiente" ${i === SECCIONES.length - 1 ? 'disabled' : ''}><span class="ficha-texto-nav">Siguiente</span><span class="ficha-flecha" aria-hidden="true">›</span></button>
+    </div>
+    <p class="discreto ficha-volver"><button type="button" class="volver" data-inicio>Ver el palacio entero</button></p>`;
 }
+
+function desplegarFicha(abierta) {
+  ficha.classList.toggle('desplegada', abierta);
+  ficha.querySelector('.ficha-pulsador').setAttribute('aria-expanded', String(abierta));
+  if (!abierta) ficha.querySelector('.ficha-cuerpo').scrollTop = 0;
+}
+
 ficha.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-ir],[data-inicio]');
+  const b = e.target.closest('button');
   if (!b) return;
-  if (b.hasAttribute('data-inicio')) inicio(); else ir(+b.dataset.ir);
+  if (b.matches('.ficha-pulsador')) desplegarFicha(!ficha.classList.contains('desplegada'));
+  if (b.hasAttribute('data-inicio')) inicio();
+  if (b.hasAttribute('data-cerrar')) {
+    const salida = SECCIONES[estado.i].item;
+    inicio(true);
+    salida.focus({ preventScroll: true });
+  }
+  if (b.hasAttribute('data-ir')) {
+    const abierta = ficha.classList.contains('desplegada');
+    ir(+b.dataset.ir);
+    desplegarFicha(abierta);
+    const siguiente = ficha.querySelector(`[data-paso="${b.dataset.paso}"]:not(:disabled)`)
+      || ficha.querySelector('.acciones [data-ir]:not(:disabled)');
+    siguiente?.focus({ preventScroll: true });
+  }
 });
-document.querySelectorAll('.marca[data-inicio]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); inicio(); }));
+
+let arrastreFicha;
+ficha.addEventListener('pointerdown', (e) => {
+  if (!e.isPrimary || e.button !== 0 || !e.target.matches('.ficha-asa')) return;
+  arrastreFicha = { id: e.pointerId, y: e.clientY };
+  e.target.setPointerCapture(e.pointerId);
+});
+ficha.addEventListener('pointermove', (e) => {
+  if (arrastreFicha?.id !== e.pointerId || Math.abs(e.clientY - arrastreFicha.y) < 24) return;
+  desplegarFicha(e.clientY < arrastreFicha.y);
+  arrastreFicha = null;
+});
+ficha.addEventListener('lostpointercapture', (e) => {
+  if (arrastreFicha?.id === e.pointerId) arrastreFicha = null;
+});
+document.querySelectorAll('.marca[data-inicio]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); inicio(); window.scrollTo(0, 0); }));
 
 function ponerModo(m) {
   estado.modo = m;
@@ -1002,8 +1093,12 @@ function ponerModo(m) {
   document.querySelectorAll('.modo button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === m)));
   for (const s of SECCIONES) s.boton.classList.toggle('otro-modo', s.modo !== m);
   colocarPines();
+  solicitarRender();
 }
-document.querySelectorAll('.modo button').forEach((b) => b.addEventListener('click', () => ponerModo(b.dataset.modo)));
+document.querySelectorAll('.modo button').forEach((b) => b.addEventListener('click', () => {
+  ponerModo(b.dataset.modo);
+  window.scrollTo(0, 0);
+}));
 
 function resaltar() {
   for (const [j, s] of SECCIONES.entries()) {
@@ -1013,7 +1108,11 @@ function resaltar() {
     if (s.mat) { s.mat.opacity = activa ? 0.5 : 0.1; s.mat.emissiveIntensity = activa ? 0.55 : 0.2; s.lin.opacity = activa ? 1 : 0.35; }
   }
   css.domElement.classList.toggle('atenuar', estado.i >= 0);
-  if (estado.i >= 0) SECCIONES[estado.i].item.scrollIntoView({ block: 'nearest', inline: 'center', behavior: REDUCIDO ? 'auto' : 'smooth' });
+  if (estado.i >= 0 && esMovil()) {
+    const tira = indice.getBoundingClientRect();
+    const item = SECCIONES[estado.i].item.getBoundingClientRect();
+    indice.scrollBy({ left: item.left - tira.left + (item.width - tira.width) / 2, behavior: REDUCIDO ? 'auto' : 'smooth' });
+  }
 }
 
 function vistaInicial() {
@@ -1037,22 +1136,27 @@ function ir(i) {
   const s = SECCIONES[i];
   if (s.modo !== estado.modo) ponerModo(s.modo);
   resaltar();
+  ficha.classList.remove('desplegada');
   fichaSeccion(i);
   const v = vistaDe(s);
   volar(v.pos, v.obj);
   history.replaceState(null, '', '#' + s.id);
   ocultarAyuda();
 }
-function inicio() {
+function inicio(libre = false) {
   estado.i = -1;
   resaltar();
-  fichaInicio();
+  if (libre) {
+    ficha.classList.remove('ficha-estancia', 'desplegada');
+    ficha.replaceChildren();
+    ponerModo('exterior');
+  } else fichaInicio();
   const v = vistaInicial();
   volar(v.pos, v.obj);
   history.replaceState(null, '', location.pathname + location.search);
 }
 addEventListener('keydown', (e) => {
-  if (e.target instanceof Element && e.target.closest('input, textarea, select')) return;
+  if (e.target instanceof Element && e.target.closest('main, footer')) return;
   if (e.key === 'ArrowRight' && estado.i < SECCIONES.length - 1) ir(estado.i + 1);
   if (e.key === 'ArrowLeft' && estado.i > 0) ir(estado.i - 1);
   if (e.key === 'Escape' && estado.i >= 0) inicio();
@@ -1060,7 +1164,23 @@ addEventListener('keydown', (e) => {
 
 // ── Cámara: vuelos suaves ────────────────────────────────────────────────
 let vuelo = null;
+let fotograma = null;
+let enPantalla = true;
+
+function solicitarRender() {
+  if (fotograma === null && enPantalla && !document.hidden) fotograma = requestAnimationFrame(dibujar);
+}
+
+function pausarOReanudar() {
+  if (enPantalla && !document.hidden) solicitarRender();
+  else if (fotograma !== null) {
+    cancelAnimationFrame(fotograma);
+    fotograma = null;
+  }
+}
+
 function volar(pos, obj, dur = 1700) {
+  solicitarRender();
   if (REDUCIDO) { camera.position.copy(pos); controls.target.copy(obj); vuelo = null; return; }
   const p0 = camera.position.clone(), o0 = controls.target.clone(), t0 = performance.now();
   vuelo = (t) => {
@@ -1075,42 +1195,76 @@ controls.addEventListener('start', () => { vuelo = null; ocultarAyuda(); });
 controls.addEventListener('change', () => {
   const t = controls.target;
   t.x = THREE.MathUtils.clamp(t.x, -180, 180); t.z = THREE.MathUtils.clamp(t.z, -180, 180); t.y = THREE.MathUtils.clamp(t.y, -3, 16);
+  solicitarRender();
 });
 const ayuda = document.getElementById('ayuda');
-ayuda.textContent = matchMedia('(pointer: coarse)').matches
-  ? 'Arrastra con un dedo para girar el palacio y pellizca para acercarte.'
-  : 'Arrastra para girar el palacio y usa la rueda para acercarte.';
-let ayudaFuera = false;
-function ocultarAyuda() { if (!ayudaFuera) { ayudaFuera = true; ayuda.classList.add('oculta'); } }
+const mensajeTactil = 'Usa dos dedos para mover la maqueta';
+let aviso;
+let inicioToque;
+if (calidadMovil) ayuda.classList.add('oculta');
+
+function ocultarAyuda() {
+  clearTimeout(aviso);
+  ayuda.classList.add('oculta');
+}
+
+cont.addEventListener('touchstart', (e) => {
+  const dedo = e.touches[0];
+  inicioToque = e.touches.length === 1 ? { x: dedo.clientX, y: dedo.clientY } : null;
+}, { passive: true });
+cont.addEventListener('touchmove', (e) => {
+  if (!inicioToque || e.touches.length !== 1) return;
+  const dedo = e.touches[0];
+  if (Math.hypot(dedo.clientX - inicioToque.x, dedo.clientY - inicioToque.y) < 8) return;
+  inicioToque = null;
+  ayuda.textContent = mensajeTactil;
+  ayuda.classList.add('ayuda-tactil');
+  ayuda.classList.remove('oculta');
+  clearTimeout(aviso);
+  aviso = setTimeout(ocultarAyuda, 2200);
+}, { passive: true });
 
 // ── Tamaño: el centro de la vista se desplaza para que la ficha no tape el palacio ──
+let anchoRender = 0, altoRender = 0;
 function ajustar() {
   const w = cont.clientWidth, h = cont.clientHeight;
-  renderer.setSize(w, h);
-  css.setSize(w, h);
+  if (!w || !h) return;
+  if (anchoRender !== w || altoRender !== h) {
+    anchoRender = w;
+    altoRender = h;
+    renderer.setSize(w, h);
+    css.setSize(w, h);
+  }
   camera.aspect = w / h;
   camera.fov = w / h < 0.8 ? 50 : 36;
   const r = ficha.getBoundingClientRect();
-  if (esMovil()) camera.setViewOffset(w, h, 0, Math.round(r.height * 0.3), w, h);
-  else camera.setViewOffset(w, h, Math.round((r.width + 24) / 2), 0, w, h);
-  camera.updateProjectionMatrix();
+  if (esMovil()) camera.setViewOffset(w, h, 0, 36, w, h);
+  else camera.setViewOffset(w, h, r.width ? Math.round((r.width + 24) / 2) : 0, 0, w, h);
+  solicitarRender();
 }
-new ResizeObserver(ajustar).observe(cont);
-new ResizeObserver(ajustar).observe(ficha);
+const tamano = new ResizeObserver(ajustar);
+tamano.observe(cont);
+tamano.observe(ficha);
+new IntersectionObserver(([entrada]) => {
+  enPantalla = entrada.isIntersecting;
+  pausarOReanudar();
+}).observe(cont);
+document.addEventListener('visibilitychange', pausarOReanudar);
 
 // ── Arranque ─────────────────────────────────────────────────────────────
 fichaInicio();
 ponerModo(new URLSearchParams(location.search).get('modo') === 'plano' ? 'plano' : 'exterior');
 const v0 = vistaInicial();
-camera.position.copy(v0.pos).sub(v0.obj).multiplyScalar(1.6).add(v0.obj);
+camera.position.copy(v0.pos);
+if (!calidadMovil) camera.position.sub(v0.obj).multiplyScalar(1.6).add(v0.obj);
 controls.target.copy(v0.obj);
 ajustar();
 const desdeHash = SECCIONES.findIndex((s) => '#' + s.id === location.hash);
 if (desdeHash >= 0) { camera.position.copy(v0.pos); ir(desdeHash); }
-else volar(v0.pos, v0.obj, 2800);
+else if (!calidadMovil) volar(v0.pos, v0.obj, 2800);
 
 // Los números que quedan detrás de un edificio se esconden (en la vista exterior).
-const CAJAS = [...MASAS.map((m) => new THREE.Box3(new THREE.Vector3(m.x0, 0, m.z0), new THREE.Vector3(m.x1, m.h + 1.2, m.z1))), ...RED];
+const CAJAS = MASAS.map((m) => new THREE.Box3(new THREE.Vector3(m.x0, 0, m.z0), new THREE.Vector3(m.x1, m.h + 1.2, m.z1)));
 const rayo = new THREE.Ray(), choque = new THREE.Vector3();
 function tapados() {
   for (const s of SECCIONES) {
@@ -1128,11 +1282,19 @@ function tapados() {
 }
 
 let primera = true;
-renderer.setAnimationLoop((t) => {
+function dibujar(t) {
+  fotograma = null;
+  if (!enPantalla || document.hidden) return;
   if (vuelo) vuelo(t);
   controls.update();
   tapados();
   renderer.render(scene, camera);
   css.render(scene, camera);
-  if (primera) { primera = false; document.getElementById('carga').classList.add('lista'); }
-});
+  if (vuelo) solicitarRender();
+  if (primera) {
+    primera = false;
+    document.getElementById('carga').classList.add('lista');
+    // Deja que se presente la primera imagen antes de pedir el Catastro.
+    requestAnimationFrame(() => setTimeout(cargarPueblo, 0));
+  }
+}

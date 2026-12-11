@@ -31,6 +31,7 @@
       <button type="button" data-modo="exterior" aria-pressed="true">Exterior</button>
       <button type="button" data-modo="plano" aria-pressed="false">Plano de 1783</button>
     </div>
+    <a class="boton reserva-barra" href="#reservas">Reservar visita</a>
   </header>
 
   <nav class="indice" aria-label="Estancias del recorrido">
@@ -39,56 +40,108 @@
 
   <aside class="ficha" id="ficha" aria-live="polite"></aside>
 
-  <p class="ayuda" id="ayuda">Arrastra para girar el palacio. Pellizca o usa la rueda para acercarte.</p>
+  <p class="ayuda" id="ayuda" role="status">Arrastra para girar el palacio y usa la rueda para acercarte.</p>
+  <a class="enlace-historia" href="#historia">Ver la historia <span class="flecha" aria-hidden="true">↓</span></a>
   <div class="carga" id="carga"><span>Levantando el palacio…</span></div>
 </section>
 
 <main>
-  <section class="historia" aria-labelledby="t-historia">
+  <section id="historia" class="historia" aria-labelledby="t-historia">
     <div class="historia-cab">
-      <h2 id="t-historia">Seis siglos en el mismo solar</h2>
-      <p>De torre defensiva a castillo, de palacio mudéjar a barroco y, por fin, al palacio neoclásico que el VI conde dibujó con sus propias manos.</p>
+      <h2 id="t-historia">De torre medieval a palacio ilustrado</h2>
+      <dl class="cifras"><div><dt>Superficie del conjunto</dt><dd>2.713,52 m²</dd></div><div><dt>Conjunto Histórico-Artístico</dt><dd>Desde 1983</dd></div></dl>
+      <p>La primera torre, abastecida por un sistema de agua de probable origen romano, dio paso a lo que probablemente sea uno de los edificios más antiguos de la provincia de Córdoba. El conjunto que hoy identifica a Fernán Núñez se completó en el último cuarto del siglo XVIII e incluye las antiguas caballerizas, las escuelas de niños y niñas, la capilla, el jardín y el mesón.</p>
       <figure>
         <img src="img/grabado-palacio.jpg" alt="Grabado del palacio visto desde la Alameda, con las caballerizas, las escuelas, el mesón, el patio de oficios y el jardín" loading="lazy" width="800" height="581">
         <figcaption>El palacio visto desde la Alameda, grabado de Palomino sobre dibujo de Mariani (siglo XVIII).</figcaption>
       </figure>
     </div>
-    <ol class="linea">
-      <li><time>Siglo XIII</time><p>Tras la conquista, la primitiva torre de Fernán Núñez se convierte en castillo.</p></li>
-      <li><time>Siglo XVI</time><p>Con la toma de Granada pierde su papel defensivo y se transforma en un palacio mudéjar.</p></li>
-      <li><time>1679</time><p>El agua se desvía a los nuevos molinos y el huerto del palacio pasa a ser un jardín de recreo.</p></li>
-      <li><time>1711</time><p>El III conde, Francisco Gutiérrez de los Ríos, que había ampliado la casa hasta hacerla un palacio barroco, trae desde Madrid su colección para decorarla.</p></li>
-      <li><time>1755</time><p>El terremoto de Lisboa daña el edificio y abre la puerta a reformarlo por completo.</p></li>
-      <li><time>1783</time><p>El VI conde, Carlos José Gutiérrez de los Ríos, proyecta él mismo el palacio neoclásico, uno de los primeros de Andalucía. La capilla se acaba en 1785.</p></li>
-      <li><time>1786</time><p>Vicente Mariani dibuja el palacio y su jardín.</p></li>
-      <li><time>1983</time><p>El palacio se dona al Ayuntamiento y el conjunto se declara Histórico-Artístico.</p></li>
-      <li><time>1992</time><p>Se recupera el jardín a partir del dibujo de Mariani.</p></li>
-    </ol>
+    <div>
+      <ol class="linea">
+        <li><time>Siglo XIII</time><p>Tras la conquista, la primitiva torre de Fernán Núñez se convierte en castillo.</p></li>
+        <li><time>Siglo XVI</time><p>Con la toma de Granada pierde su papel defensivo y se transforma en un palacio mudéjar.</p></li>
+        <li><time>1679</time><p>El agua se desvía a los nuevos molinos y el huerto del palacio pasa a ser un jardín de recreo.</p></li>
+        <li><time>1711</time><p>El III conde, Francisco Gutiérrez de los Ríos, que había ampliado la casa hasta hacerla un palacio barroco, trae desde Madrid su colección para decorarla.</p></li>
+        <li><time>1755</time><p>El terremoto de Lisboa daña el edificio y abre la puerta a reformarlo por completo.</p></li>
+        <li><time>1783</time><p>Carlos José Gutiérrez de los Ríos (1742–1795), VI conde, aplica lo aprendido en Europa y proyecta uno de los primeros conjuntos neoclásicos de Andalucía. La capilla se acaba en 1785.</p></li>
+        <li><time>1786</time><p>Vicente Mariani dibuja el palacio y su jardín.</p></li>
+        <li><time>1983</time><p>Tras la muerte del VI conde y el ascenso de su primogénito a duque, el palacio sirvió de sede administrativa de la casa. En 1983 se donó al Ayuntamiento y el conjunto fue declarado Histórico-Artístico.</p></li>
+        <li><time>1992</time><p>Se recupera el jardín a partir del dibujo de Mariani.</p></li>
+      </ol>
+      <article class="coleccion" aria-labelledby="t-coleccion">
+        <h3 id="t-coleccion">Colección del III conde</h3>
+        <p>Francisco Gutiérrez de los Ríos (1644–1721) trajo su colección desde Madrid en 1711. Tras el terremoto de Lisboa, el VI conde encargó la restauración de muchas piezas y adquirió otras en Inglaterra, dando al conjunto un carácter internacional.</p>
+      </article>
+    </div>
   </section>
 
-  <section class="visita" aria-labelledby="t-visita">
-    <h2 id="t-visita">Visitar el palacio</h2>
-    <div class="visita-datos">
-      <div>
-        <h3>Dónde está</h3>
-        <p>Plaza de Armas, Fernán Núñez (Córdoba).</p>
-        <p><a href="https://www.google.com/maps/search/?api=1&query=Palacio+Ducal+Fern%C3%A1n+N%C3%BA%C3%B1ez" target="_blank" rel="noopener">Ver en el mapa</a></p>
-      </div>
-      <div>
-        <h3>Visitas</h3>
-        <p>Para concertar una visita, llama al Ayuntamiento.</p>
-        <p><a href="tel:+34957380087">957 380 087</a></p>
+  <section class="visita" id="alrededor" aria-labelledby="t-alrededor">
+    <h2 id="t-alrededor">Alrededor del palacio</h2>
+    <div class="lugares">
+      <article><h3><a href="https://fernannunez.es/calleja-de-los-arcos/">Calleja de los Arcos</a></h3><p>Un rincón de especial devoción popular. Aquí se venera a Nuestro Padre Jesús Nazareno, conocido como el Señor de los Arcos.</p></article>
+      <article><h3><a href="https://fernannunez.es/parroquia-de-santa-marina-de-aguas-santas/">Parroquia de Santa Marina de Aguas Santas</a></h3><p>El principal monumento religioso de la localidad está dedicado a su patrona.</p></article>
+      <article><h3><a href="https://fernannunez.es/triunfo-de-santa-marina-de-aguas-santas/">Paseo del Triunfo de Santa Marina</a></h3><p>Este paseo es uno de los puntos de encuentro más frecuentados del municipio.</p></article>
+      <article><h3><a href="https://fernannunez.es/ermita-hospital-de-la-caridad/">Ermita Hospital de la Caridad</a></h3><p>Alonso Gutiérrez de los Ríos, X señor de Fernán Núñez, la fundó en 1525 con el nombre de Santa Ana.</p></article>
+      <article><h3><a href="https://fernannunez.es/parroquia-de-la-veracuz/">Parroquia de la Veracruz</a></h3><p>El segundo templo del pueblo nació de una capilla anterior al siglo XVIII.</p></article>
+    </div>
+    <p><a href="https://fernannunez.es/turismo/turismo-que_visitar/">Más lugares que visitar</a></p>
+  </section>
+
+  <section class="visita" id="reservas" aria-labelledby="t-visita">
+    <h2 id="t-visita">Reserva tu visita</h2>
+    <div id="reserva-editor">
+      <p class="entrada-visita">Con «Palacio en Ruta», el Ayuntamiento organiza visitas guiadas puntuales de fin de semana a zonas rehabilitadas y a espacios en obras que pueden visitarse con seguridad.</p>
+      <div class="reserva-panel">
+        <div class="calendario" aria-label="Calendario de visitas">
+          <div class="calendario-cab">
+            <button type="button" id="mes-anterior" aria-label="Mes anterior">‹</button>
+            <h3 id="mes-reserva" aria-live="polite"></h3>
+            <button type="button" id="mes-siguiente" aria-label="Mes siguiente">›</button>
+          </div>
+          <div id="dias-reserva" class="dias-reserva"></div>
+          <p class="estado-reserva" id="fecha-reserva" role="status">Elige un día con plazas.</p>
+          <p class="leyenda-reserva">Los números destacados indican días con plazas. Los días completos aparecen tachados.</p>
+        </div>
+        <div class="formulario-reserva">
+          <p class="aviso-reserva" id="aviso-reserva">Demostración: en la web definitiva la reserva llegará al Ayuntamiento por correo y a su calendario.</p>
+          <form id="form-reserva" aria-describedby="aviso-reserva" novalidate>
+            <div class="campos-reserva">
+              <label class="ancho-reserva">Turno<select id="turno-reserva" required><option value="">Elige una fecha primero</option></select></label>
+              <label>Número de personas<input id="personas-reserva" type="number" min="1" max="10" value="1" required></label>
+              <label>Nombre<input id="nombre-reserva" autocomplete="off" required></label>
+              <label>Teléfono<input id="telefono-reserva" type="tel" autocomplete="off" required></label>
+              <label class="ancho-reserva">Correo electrónico<input id="correo-reserva" type="email" autocomplete="off" required></label>
+              <label class="ancho-reserva">¿Visita escolar o de asociación? (opcional)
+                <select id="tipo-reserva"><option value="">Selecciona si procede</option><option>Escolar</option><option>Asociación</option></select>
+              </label>
+            </div>
+            <label class="privacidad"><input id="privacidad-reserva" type="checkbox" required> Acepto usar mis datos para simular la reserva en este navegador. La demostración no los envía ni los guarda.</label>
+            <p class="error-reserva" id="error-reserva" role="alert"></p>
+            <button type="submit" class="boton" disabled>Confirmar reserva de demostración</button>
+          </form>
+        </div>
       </div>
     </div>
+    <section id="confirmacion-reserva" aria-labelledby="titulo-confirmacion" hidden>
+      <h3 id="titulo-confirmacion" tabindex="-1">Reserva de demostración confirmada</h3>
+      <p>Este localizador es de prueba. La visita no se ha comunicado al Ayuntamiento.</p>
+      <dl id="resumen-reserva"></dl>
+      <div class="acciones-reserva">
+        <button type="button" class="boton" id="calendario-descarga">Añadir a mi calendario</button>
+        <button type="button" class="boton sec" id="otra-reserva">Hacer otra simulación</button>
+      </div>
+    </section>
+    <address>Ayuntamiento de Fernán Núñez · Plaza de Armas, 5 · 14520 Fernán Núñez (Córdoba). Para grupos de más de 10 personas, llama al <a data-telefono-ayuntamiento href="tel:+34957380087">957 380 087</a>.</address>
   </section>
 </main>
 
 <footer class="pie">
   <p>Propuesta de web de <a href="https://cgafinanz.es/">CGA Finanz</a> para el Ayuntamiento de Fernán Núñez; no es la web oficial del Ayuntamiento. La maqueta es una interpretación hecha a partir de fotografías actuales, de la ortofoto y del plano de 1783; la situación de cada estancia sigue ese plano y conviene revisarla con el archivo municipal.</p>
-  <p>Plano, grabado y datos históricos: web del Ayuntamiento de Fernán Núñez. Planta y número de plantas de los edificios: Dirección General del Catastro. Parques e iglesias: © colaboradores de OpenStreetMap (ODbL). Ortofoto de referencia: PNOA, cedida por © Instituto Geográfico Nacional (CC BY 4.0).</p>
+  <p>Plano y grabado: Ayuntamiento de Fernán Núñez. Texto histórico adaptado de la <a href="https://fernannunez.es/palacio-ducal-de-fernan-nunez/">web del Ayuntamiento de Fernán Núñez</a> (texto original: F.M.E.J.). Planta y número de plantas de los edificios: Dirección General del Catastro. Parques e iglesias: © colaboradores de OpenStreetMap (ODbL). Ortofoto de referencia: PNOA, cedida por © Instituto Geográfico Nacional (CC BY 4.0).</p>
 </footer>
 
 <noscript><p class="sin-3d">Esta maqueta necesita JavaScript activado.</p></noscript>
 <script type="module" src="app.js"></script>
+<script src="reservas.js" defer></script>
 </body>
 </html>
