@@ -243,3 +243,9 @@ em{ font-style:normal; color:var(--naranja) }
 .distribuidor{ display:flex; align-items:center; gap:14px; margin-top:28px; padding:18px 22px; border-radius:var(--r); background:var(--petroleo); color:var(--claro) }
 .distribuidor p{ font-size:1.05rem }
 .distribuidor b{ color:#fff; font-family:var(--titulo) }
+
+/* Sellos de distribuidor oficial (15/12/2026) */
+.sellos{ list-style:none; display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; padding:0 }
+.sellos li{ display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:999px; border:1.5px solid rgba(255,255,255,.35); color:var(--claro); font:500 .9rem var(--titulo) }
+.sellos li b{ color:#fff; font-weight:700 }
+.pie-dir{ font-size:.85rem; opacity:.75; margin-top:10px }

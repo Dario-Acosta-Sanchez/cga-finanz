@@ -23,12 +23,12 @@ TEL, TEL_TXT, WA = '+34646818554', '646 81 85 54', 'https://wa.me/34646818554'
 
 PAGINAS = [
  dict(slug='ahorro-facturas', menu='Ahorro en facturas', icono='i-down',
-      titulo='Ahorro en facturas de luz, telefonía, alarmas y seguros en Fernán Núñez',
-      title='Ahorro en facturas de luz, teléfono y seguros en Fernán Núñez · CGA Finanz',
-      desc='Revisamos gratis lo que pagas en luz, comunicaciones, alarmas y seguros en Fernán Núñez y la provincia de Córdoba. Hasta un 40 % de ahorro según lo que contrates.',
-      lead='Revisamos gratis lo que ya pagas en luz, comunicaciones, alarmas y seguros, negociamos por ti con los proveedores y lo tramitamos todo. Para particulares, autónomos, pymes y comunidades de vecinos de Fernán Núñez y de toda la provincia de Córdoba.',
+      titulo='Ahorro en facturas de luz, telefonía, alarmas y seguros',
+      title='Ahorro en facturas de luz, teléfono y seguros · Asesoría online · CGA Finanz',
+      desc='Asesoría online: revisamos gratis lo que pagas en luz, comunicaciones, alarmas y seguros. Hasta un 40 % de ahorro según lo que contrates.',
+      lead='Revisamos gratis lo que ya pagas en luz, comunicaciones, alarmas y seguros, negociamos por ti con los proveedores y lo tramitamos todo. Para particulares, autónomos, pymes y comunidades de vecinos, todo online.',
       incluye=[('Luz y energía', 'Revisamos tu tarifa y tu potencia y buscamos mejores condiciones.'),
-               ('Comunicaciones', 'Móvil, fibra y fijo. Somos distribuidores oficiales de Digi.'),
+               ('Comunicaciones', 'Móvil, fibra y fijo. Somos distribuidores oficiales de Digi Mobil.'),
                ('Alarmas', 'Mismo nivel de seguridad, mejor precio.'),
                ('Seguros', 'Coche, hogar, vida, salud, decesos o negocio.'),
                ('Combustible', 'Tarjeta de descuento para el transporte de tu empresa (hasta un 20 %).')],
@@ -37,24 +37,24 @@ PAGINAS = [
       faq=[('¿Cuánto cuesta el estudio?', 'Nada. El análisis de tus facturas es gratis y sin compromiso.'),
            ('¿Qué necesito traer?', 'Una factura reciente de cada servicio. Puedes mandarnos una foto por WhatsApp.'),
            ('¿Tengo que hacer yo los cambios?', 'No. Nosotros lo contratamos con el proveedor y tramitamos todo, facturas incluidas.')]),
- dict(slug='digi-fernan-nunez', menu='Digi en Fernán Núñez', icono='i-phone',
-      titulo='Distribuidor oficial de Digi en Fernán Núñez',
-      title='Digi en Fernán Núñez: móvil y fibra · Distribuidor oficial · CGA Finanz',
-      desc='Contrata Digi (móvil, fibra y fijo) en Fernán Núñez con un distribuidor oficial: CGA Finanz, Calle La Feria 25. Te hacemos la portabilidad y todos los trámites.',
-      lead='¿Quieres pasarte a Digi en Fernán Núñez? En CGA Finanz somos distribuidores oficiales: te asesoramos, comparamos con lo que pagas ahora y te hacemos el alta y la portabilidad sin que tengas que pelearte con nadie.',
+ dict(slug='digi', menu='Digi Mobil', icono='i-phone',
+      titulo='Distribuidor oficial de Digi Mobil',
+      title='Digi Mobil: móvil y fibra · Distribuidor oficial · CGA Finanz',
+      desc='Contrata Digi Mobil (móvil, fibra y fijo) con un distribuidor oficial: CGA Finanz. Te hacemos la portabilidad y todos los trámites.',
+      lead='¿Quieres pasarte a Digi Mobil? En CGA Finanz somos distribuidores oficiales: te asesoramos, comparamos con lo que pagas ahora y te hacemos el alta y la portabilidad sin que tengas que pelearte con nadie.',
       incluye=[('Móvil', 'Te traemos tu número de siempre (portabilidad).'),
                ('Fibra y fijo', 'Para tu casa o tu negocio.'),
                ('Comparativa', 'Te decimos cuánto vas a pagar frente a tu compañía actual antes de cambiar.'),
                ('Trámites', 'Alta, portabilidad y seguimiento: lo hacemos nosotros.')],
-      para=['Particulares de Fernán Núñez y alrededores', 'Autónomos y negocios con varias líneas', 'Quien quiera una persona de confianza en el pueblo en lugar de un call center'],
+      para=['Particulares que quieren pagar menos en móvil y fibra', 'Autónomos y negocios con varias líneas', 'Quien quiera una persona de confianza en lugar de un call center'],
       dato=None,
-      faq=[('¿Dónde estáis?', 'En Calle La Feria, 25, Bajo, en Fernán Núñez (Córdoba).'),
+      faq=[('¿Tengo que ir a la oficina?', 'No: lo hacemos todo por teléfono, WhatsApp o correo. Si lo prefieres, también puedes venir.'),
            ('¿Puedo mantener mi número?', 'Sí, hacemos la portabilidad de tu número.'),
            ('¿Hay que pedir cita?', 'No es necesario: pásate en horario de oficina o escríbenos por WhatsApp.')]),
  dict(slug='servicios-empresas', menu='Servicios para empresas', icono='i-brief',
-      titulo='Contabilidad, asesoramiento legal y servicios para empresas en Fernán Núñez',
-      title='Contabilidad y servicios para autónomos y pymes en Fernán Núñez · CGA Finanz',
-      desc='Contabilidad, asesoramiento legal, laboral, mercantil, civil y fiscal, contratación y búsqueda de personal para autónomos y pymes de Fernán Núñez y Córdoba, a coste inferior.',
+      titulo='Contabilidad, asesoramiento legal y servicios para empresas',
+      title='Contabilidad y servicios para autónomos y pymes · Asesoría online · CGA Finanz',
+      desc='Contabilidad, asesoramiento legal, laboral, mercantil, civil y fiscal, contratación y búsqueda de personal para autónomos y pymes, online y a coste inferior.',
       lead='Ponemos a tu alcance los servicios que tu negocio necesita, con profesionales de confianza y a un coste inferior al habitual. Tú te ocupas de tu negocio; nosotros, de lo demás.',
       incluye=[('Contabilidad', 'Tu contabilidad al día, por menos (hasta un 40 %).'),
                ('Asesoramiento legal', 'Consultas gratis con un equipo de abogados y, si contratas el bufete, a coste reducido.'),
@@ -63,15 +63,15 @@ PAGINAS = [
                ('Búsqueda de personal', 'Gratis, a través de nuestro registro de profesionales.'),
                ('Proveedores', 'Mayoristas con precios negociados para el comercio y la empresa.'),
                ('Proyección y planificación', 'Planifica el futuro de tu negocio con números.')],
-      para=['Autónomos que empiezan o quieren pagar menos', 'Pymes y comercios de Fernán Núñez y de la provincia de Córdoba', 'Asesorías, gestorías y bufetes que quieran colaborar con nosotros'],
+      para=['Autónomos que empiezan o quieren pagar menos', 'Pymes y comercios que quieren tenerlo todo en un solo sitio', 'Asesorías, gestorías y bufetes que quieran colaborar con nosotros'],
       dato=('hasta', '40 %', 'menos en contabilidad frente al precio habitual'),
-      faq=[('¿Sois una gestoría?', 'Somos una consultora de gestión: trabajamos con profesionales colaboradores y negociamos por ti mejores condiciones.'),
+      faq=[('¿Sois una gestoría?', 'Somos una asesoría online: trabajamos con profesionales colaboradores y negociamos por ti mejores condiciones.'),
            ('¿El asesoramiento legal es gratis?', 'La consulta, sí. Si necesitas contratar el bufete, lo tienes a coste reducido.'),
-           ('¿Trabajáis fuera de Fernán Núñez?', 'Sí, en toda la provincia de Córdoba.')]),
+           ('¿Tengo que ir a la oficina?', 'No: somos una asesoría online y lo hacemos todo por teléfono, WhatsApp, correo o videollamada. Si lo prefieres, también puedes venir.')]),
  dict(slug='comunidades-de-vecinos', menu='Comunidades de vecinos', icono='i-users',
-      titulo='Ahorro y mantenimiento para comunidades de vecinos en Fernán Núñez y Córdoba',
-      title='Comunidades de vecinos: ahorro y mantenimiento en Fernán Núñez · CGA Finanz',
-      desc='Ahorro en la luz, seguros y servicios de la comunidad, y mantenimiento (jardinería, limpieza, piscinas, obras, electricidad) a coste inferior en Fernán Núñez y Córdoba.',
+      titulo='Ahorro y mantenimiento para comunidades de vecinos',
+      title='Comunidades de vecinos: ahorro y mantenimiento · Asesoría online · CGA Finanz',
+      desc='Ahorro en la luz, seguros y servicios de la comunidad, y mantenimiento (jardinería, limpieza, piscinas, obras, electricidad) a coste inferior, con asesoramiento online.',
       lead='Reducimos los gastos fijos de tu comunidad y te conseguimos el mantenimiento a coste inferior. Trabajamos con presidentes y administradores de fincas.',
       incluye=[('Facturas de la comunidad', 'Luz de zonas comunes, ascensor, comunicaciones y seguros.'),
                ('Mantenimiento', 'Jardinería, limpieza, piscinas, obras y electricidad (hasta un 20 % menos).'),
@@ -82,9 +82,9 @@ PAGINAS = [
       faq=[('¿Cuánto cuesta revisar los gastos de la comunidad?', 'Nada: el estudio es gratis y sin compromiso.'),
            ('¿Soy administrador de fincas, puedo colaborar?', 'Sí: firmamos un contrato de colaboración y cobras una comisión por lo que se contrate gracias a ti.')]),
  dict(slug='diseno-web-y-marca', menu='Diseño, web y redes', icono='i-pen',
-      titulo='Diseño de logo, página web y redes sociales en Fernán Núñez',
-      title='Diseño de logo, web y redes sociales en Fernán Núñez · CGA Finanz',
-      desc='Logo, página web, flyers, vídeo corporativo y redes sociales para negocios de Fernán Núñez y Córdoba. Diagnóstico de imagen gratis y planes cerrados.',
+      titulo='Diseño de logo, página web y redes sociales',
+      title='Diseño de logo, web y redes sociales · CGA Finanz',
+      desc='Logo, página web, flyers, vídeo corporativo y redes sociales para tu negocio. Diagnóstico de imagen gratis y planes cerrados.',
       lead='Tu negocio también entra por los ojos. Te hacemos un diagnóstico gratis de tus redes y de tu imagen y te proponemos planes cerrados: del logo y unas redes al día a una marca completa con web y app.',
       incluye=[('Diagnóstico de imagen', 'Gratis: revisamos tus redes y tu comunicación y te proponemos cómo actualizar tu logo.'),
                ('Logo y manual de marca', 'Desde un rediseño hasta un manual corporativo completo.'),
@@ -94,7 +94,7 @@ PAGINAS = [
                ('App móvil', 'En el plan Full.')],
       para=['Negocios sin web o con una web anticuada', 'Comercios que quieren renovar su imagen', 'Empresas que necesitan vídeo y redes al día'],
       dato=None,
-      faq=[('¿Cómo empezamos?', 'Nos conocemos en la oficina o te llamamos, estudiamos tu imagen actual y te presentamos propuestas en persona.'),
+      faq=[('¿Cómo empezamos?', 'Te llamamos o hacemos una videollamada, estudiamos tu imagen actual y te presentamos propuestas.'),
            ('¿La web tiene mantenimiento?', 'Pago único, salvo otro acuerdo, y un mantenimiento anual de coste reducido.')]),
 ]
 EXTRA = [('seguros', 'Seguros')]  # páginas que ya existen
@@ -124,7 +124,7 @@ def pagina(p):
     ld = [{
         '@context': 'https://schema.org', '@type': 'Service', 'name': p['titulo'], 'description': p['desc'], 'url': url,
         'serviceType': p['menu'],
-        'areaServed': [{'@type': 'City', 'name': 'Fernán Núñez'}, {'@type': 'AdministrativeArea', 'name': 'Provincia de Córdoba'}],
+        'areaServed': {'@type': 'Country', 'name': 'España'},
         'provider': {'@type': 'ProfessionalService', 'name': 'CGA Finanz', 'url': URL + '/', 'telephone': '+34 646 81 85 54',
                      'address': {'@type': 'PostalAddress', 'streetAddress': 'Calle La Feria, 25, Bajo', 'postalCode': '14520',
                                  'addressLocality': 'Fernán Núñez', 'addressRegion': 'Córdoba', 'addressCountry': 'ES'}}},
@@ -181,7 +181,7 @@ def pagina(p):
 <section class="hero">
   <div class="wrap hero-in">
     <p class="miga"><a href="/">CGA Finanz</a> › {e(p['menu'])}</p>
-    <p class="eyebrow light">Fernán Núñez · Córdoba</p>
+    <p class="eyebrow light">Asesoría online</p>
     <h1 style="max-width:22ch">{e(p['titulo'])}</h1>
     <p class="lead light">{e(p['lead'])}</p>
     <div class="ctas">
@@ -189,6 +189,7 @@ def pagina(p):
       <a href="{WA}" class="btn btn-line-light btn-lg" data-wa><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
       <a href="/cita/" class="btn btn-line-light btn-lg"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Pide cita</a>
     </div>
+    <ul class="sellos" aria-label="Distribuidores oficiales"><li>Distribuidor oficial de <b>Digi Mobil</b></li><li>Distribuidor oficial de <b>Execom</b></li></ul>
   </div>
 </section>
 <section class="sec sec-alt">
@@ -221,12 +222,11 @@ def pagina(p):
 <section class="sec" id="contacto">
   <div class="wrap">
     <div class="head"><p class="eyebrow"><svg class="tri" aria-hidden="true"><use href="#tri"/></svg>Contacto</p><h2>Cuéntanos qué pagas y qué necesitas.</h2>
-    <p class="lead">Te atiende Martín, en la oficina de Fernán Núñez.</p></div>
+    <p class="lead">Te atiende Martín por teléfono, WhatsApp, correo o videollamada.</p></div>
     <dl class="datos">
       <div><dt><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Teléfono y WhatsApp</dt><dd><a href="tel:{TEL}">{TEL_TXT}</a></dd></div>
       <div><dt><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Teléfono fijo</dt><dd><a href="tel:+34857700232">857 70 02 32</a></dd></div>
-      <div><dt><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Dirección</dt><dd>Calle La Feria, 25, Bajo<br>14520 Fernán Núñez (Córdoba)</dd></div>
-      <div><dt><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Horario</dt><dd>Lunes a jueves: 9:30–13:30 y 17:00–19:30<br>Viernes: 9:30–13:30</dd></div>
+      <div><dt><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Horario de atención</dt><dd>Lunes a jueves: 9:30–13:30 y 17:00–19:30<br>Viernes: 9:30–13:30</dd></div>
     </dl>
     <p class="eyebrow" style="margin-top:36px">Más servicios</p>
     <nav class="serv-links" aria-label="Servicios">{enlaces(p['slug'])}</nav>
@@ -243,6 +243,7 @@ def pagina(p):
       <a href="https://www.linkedin.com/company/cga-finanz/" target="_blank" rel="noopener" title="LinkedIn de CGA Finanz"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
       <a href="https://g.page/r/CZDN6pGGDoLSEBM/review" target="_blank" rel="noopener" title="Déjanos tu opinión en Google"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>Opiniones en Google</a>
     </p>
+    <p class="pie-dir">CGA Finanz · Calle La Feria, 25, Bajo · 14520 Fernán Núñez (Córdoba)</p>
     <p class="pie-copy">© <span id="y">2026</span> CGA Finanz</p>
   </div>
 </footer>
