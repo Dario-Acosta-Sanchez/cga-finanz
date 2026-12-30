@@ -24,6 +24,10 @@
   .miga { font-size: .9rem; color: var(--suave); margin-bottom: 12px; }
   .cita-agenda { display: block; width: 100%; height: 1100px; margin: 24px 0 16px; border: 0; border-radius: var(--r); background: #fff; }
   .cita-respaldo { font-weight: 600; color: var(--petroleo); }
+  .cita-aviso { margin: 24px 0 16px; padding: clamp(20px, 4vw, 32px); background: #fff; border: 1px solid var(--linea); border-radius: var(--r); }
+  .cita-aviso h2 { font-size: 1.4rem; margin-bottom: 8px; }
+  .cita-aviso p { color: var(--suave); max-width: 62ch; }
+  .cita .cita-aviso .ctas { margin: 18px 0 0; align-items: center; }
   .cita .ctas { margin: 24px 0; }
   @media (min-width: 720px) { .cita-agenda { height: 700px; } }
 </style>
@@ -59,8 +63,14 @@
     <nav class="miga" aria-label="Ruta de navegación"><a href="/">CGA Finanz</a> › <span aria-current="page">Pide cita</span></nav>
     <h1>Pide cita con CGA Finanz</h1>
     <p class="lead">Elige día y hora y te atiende Martín. Citas de 30 minutos, sin compromiso. Somos una asesoría online: si prefieres que te llamemos o una videollamada, indícalo en el motivo.</p>
-    <iframe class="cita-agenda" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1kvGl9vxPlS_2z2d_RMSLGGR6crsHRGSXZiIepAtuKfB1ELm39P23EMHRGpRooRMNm4kb2qnJK?gv=true&amp;ctz=Europe/Madrid" title="Agenda de citas de CGA Finanz en Google Calendar" loading="lazy"></iframe>
-    <p><a class="cita-respaldo" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1kvGl9vxPlS_2z2d_RMSLGGR6crsHRGSXZiIepAtuKfB1ELm39P23EMHRGpRooRMNm4kb2qnJK" target="_blank" rel="noopener">¿No se ve el calendario? Ábrelo aquí</a></p>
+    <div class="cita-aviso" id="agenda" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1kvGl9vxPlS_2z2d_RMSLGGR6crsHRGSXZiIepAtuKfB1ELm39P23EMHRGpRooRMNm4kb2qnJK?gv=true&amp;ctz=Europe/Madrid" data-title="Agenda de citas de CGA Finanz en Google Calendar">
+      <h2>Elige día y hora</h2>
+      <p>La agenda es de Google Calendar. Al abrirla, Google puede guardar cookies en tu navegador. <a href="../legal.html#cookies">Más información</a></p>
+      <div class="ctas">
+        <button class="btn btn-dark" type="button" id="verAgenda" hidden>Ver la agenda</button>
+        <a class="cita-respaldo" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1kvGl9vxPlS_2z2d_RMSLGGR6crsHRGSXZiIepAtuKfB1ELm39P23EMHRGpRooRMNm4kb2qnJK" target="_blank" rel="noopener">Abrir la agenda en otra pestaña</a>
+      </div>
+    </div>
     <div class="ctas">
       <a href="tel:+34646818554" class="btn btn-dark">Llámanos al 646 81 85 54</a>
       <a href="tel:+34857700232" class="btn btn-line">Fijo: 857 70 02 32</a>
@@ -94,5 +104,20 @@
   </div>
 </footer>
 <script src="/script.js"></script>
+<script>
+// La agenda de Google pone cookies: solo se carga cuando la persona pulsa el botón
+{
+  const caja = document.getElementById('agenda'), boton = document.getElementById('verAgenda');
+  boton.hidden = false;
+  boton.addEventListener('click', () => {
+    const marco = document.createElement('iframe');
+    marco.className = 'cita-agenda';
+    marco.src = caja.dataset.src;
+    marco.title = caja.dataset.title;
+    caja.replaceWith(marco);
+    marco.focus();
+  });
+}
+</script>
 </body>
 </html>
