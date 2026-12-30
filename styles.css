@@ -115,6 +115,9 @@ em{ font-style:normal; color:var(--naranja) }
 /* Qué hacemos */
 .pilares{ display:grid; gap:16px }
 @media (min-width:860px){ .pilares{ grid-template-columns:repeat(3,1fr); gap:24px } }
+.pilares-4{ grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr)) }
+@media (min-width:860px){ .pilares-4{ grid-template-columns:repeat(2,1fr) } }
+@media (min-width:1100px){ .pilares-4{ grid-template-columns:repeat(4,1fr); gap:18px } }
 .pilar{ display:flex; flex-direction:column; background:#fff; border:1px solid var(--linea); border-radius:var(--r); padding:28px 24px; position:relative; overflow:hidden }
 .pilar::before{ content:""; position:absolute; left:0; top:0; height:4px; width:56px; background:var(--naranja) }
 .pilar h3{ margin:18px 0 8px; font-size:1.4rem }
@@ -182,6 +185,14 @@ em{ font-style:normal; color:var(--naranja) }
 .paso-n{ display:grid; place-items:center; width:44px; height:44px; font:800 1.15rem var(--titulo); color:var(--petroleo); background:var(--naranja); clip-path:polygon(50% 0,100% 100%,0 100%); padding-top:12px }
 
 /* Colabora y contacto */
+.hero-colabora{ margin-top:22px }
+.hero-colabora a{ display:inline-flex; align-items:center; gap:12px; min-height:44px; color:var(--claro); text-decoration:none }
+.hero-colabora .ico{ width:24px; height:24px; color:var(--naranja) }
+.hero-colabora b{ color:#fff; text-decoration:underline; text-decoration-color:var(--naranja); text-decoration-thickness:2px; text-underline-offset:5px }
+.colabs{ display:grid; gap:16px; margin-bottom:48px }
+@media (min-width:860px){ .colabs{ grid-template-columns:1fr 1fr; gap:24px; margin-bottom:64px } }
+.colabs .lista{ margin-top:18px }
+.colab-pasos{ font-size:1.5rem }
 .split{ display:grid; gap:40px }
 @media (min-width:960px){ .split{ grid-template-columns:1.1fr 1fr; gap:64px; align-items:start } }
 .form{ display:grid; gap:14px; background:#fff; border:1px solid var(--linea); border-radius:var(--r); padding:26px 20px }

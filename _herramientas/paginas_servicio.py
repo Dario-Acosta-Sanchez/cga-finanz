@@ -22,8 +22,8 @@ SIMBOLOS = re.search(r'<!-- ===== Símbolos SVG ===== -->\s*(<svg.*?</svg>)', id
 TEL, TEL_TXT, WA = '+34646818554', '646 81 85 54', 'https://wa.me/34646818554'
 
 PAGINAS = [
- dict(slug='ahorro-facturas', menu='Ahorro en facturas', icono='i-down',
-      titulo='Ahorro en facturas de luz, telefonía, alarmas y seguros',
+ dict(slug='ahorro-facturas', menu='Revisión de facturas', icono='i-down',
+      titulo='Revisamos tus facturas de luz, telefonía, alarmas y seguros',
       title='Ahorro en facturas de luz, teléfono y seguros · Asesoría online · CGA Finanz',
       desc='Asesoría online: revisamos gratis lo que pagas en luz, comunicaciones, alarmas y seguros. Hasta un 40 % de ahorro según lo que contrates.',
       lead='Revisamos gratis lo que ya pagas en luz, comunicaciones, alarmas y seguros, negociamos por ti con los proveedores y lo tramitamos todo. Para particulares, autónomos, pymes y comunidades de vecinos, todo online.',
@@ -33,7 +33,7 @@ PAGINAS = [
                ('Seguros', 'Coche, hogar, vida, salud, decesos o negocio.'),
                ('Combustible', 'Tarjeta de descuento para el transporte de tu empresa (hasta un 20 %).')],
       para=['Particulares que quieren pagar menos cada mes', 'Autónomos y pymes con varias facturas fijas', 'Comunidades de vecinos (luz de zonas comunes, ascensor, seguros)'],
-      dato=('hasta', '40 %', 'de ahorro en tus facturas, según los servicios que contrates'),
+      dato=('hasta', '40 %', 'menos en tus facturas, según los servicios que contrates'),
       faq=[('¿Cuánto cuesta el estudio?', 'Nada. El análisis de tus facturas es gratis y sin compromiso.'),
            ('¿Qué necesito traer?', 'Una factura reciente de cada servicio. Puedes mandarnos una foto por WhatsApp.'),
            ('¿Tengo que hacer yo los cambios?', 'No. Nosotros lo contratamos con el proveedor y tramitamos todo, facturas incluidas.')]),
@@ -69,14 +69,14 @@ PAGINAS = [
            ('¿El asesoramiento legal es gratis?', 'La consulta, sí. Si necesitas contratar el bufete, lo tienes a coste reducido.'),
            ('¿Tengo que ir a la oficina?', 'No: somos una asesoría online y lo hacemos todo por teléfono, WhatsApp, correo o videollamada. Si lo prefieres, también puedes venir.')]),
  dict(slug='comunidades-de-vecinos', menu='Comunidades de vecinos', icono='i-users',
-      titulo='Ahorro y mantenimiento para comunidades de vecinos',
+      titulo='Menos gastos y mejor mantenimiento para comunidades de vecinos',
       title='Comunidades de vecinos: ahorro y mantenimiento · Asesoría online · CGA Finanz',
       desc='Ahorro en la luz, seguros y servicios de la comunidad, y mantenimiento (jardinería, limpieza, piscinas, obras, electricidad) a coste inferior, con asesoramiento online.',
       lead='Reducimos los gastos fijos de tu comunidad y te conseguimos el mantenimiento a coste inferior. Trabajamos con presidentes y administradores de fincas.',
       incluye=[('Facturas de la comunidad', 'Luz de zonas comunes, ascensor, comunicaciones y seguros.'),
                ('Mantenimiento', 'Jardinería, limpieza, piscinas, obras y electricidad (hasta un 20 % menos).'),
                ('Seguridad', 'Alarmas y seguros de la comunidad revisados.'),
-               ('Administradores de fincas', 'Colabora con nosotros y ofrece ahorro a tus comunidades.')],
+               ('Administradores de fincas', 'Colabora con nosotros y ofrece mejores condiciones a tus comunidades.')],
       para=['Presidentes de comunidad', 'Administradores de fincas', 'Urbanizaciones con piscina o zonas verdes'],
       dato=None,
       faq=[('¿Cuánto cuesta revisar los gastos de la comunidad?', 'Nada: el estudio es gratis y sin compromiso.'),
@@ -171,6 +171,7 @@ def pagina(p):
     <nav class="nav-menu" id="navMenu" aria-label="Principal">
       <a href="/">Inicio</a>
       <a href="/#servicios">Servicios</a>
+      <a href="/#colabora">Colabora</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
       <a href="#contacto" class="btn btn-dark nav-cta" data-tel><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Llámanos</a>
@@ -189,7 +190,7 @@ def pagina(p):
       <a href="{WA}" class="btn btn-line-light btn-lg" data-wa><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
       <a href="/cita/" class="btn btn-line-light btn-lg"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Pide cita</a>
     </div>
-    <ul class="sellos" aria-label="Distribuidores oficiales"><li>Distribuidor oficial de <b>Digi Mobil</b></li><li>Distribuidor oficial de <b>Execom</b></li></ul>
+    <ul class="sellos" aria-label="Distribuidores oficiales"><li>Distribuidor oficial de <b>Digi Mobil</b></li><li>Distribuidor oficial de <b>Excom</b></li></ul>
   </div>
 </section>
 <section class="sec sec-alt">
