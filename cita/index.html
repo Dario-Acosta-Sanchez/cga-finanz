@@ -114,7 +114,10 @@
     marco.className = 'cita-agenda';
     marco.src = caja.dataset.src;
     marco.title = caja.dataset.title;
-    caja.replaceWith(marco);
+    const respaldo = document.createElement('p'), enlace = caja.querySelector('.cita-respaldo');
+    enlace.textContent = '¿No se ve el calendario? Ábrelo aquí';
+    respaldo.append(enlace);
+    caja.replaceWith(marco, respaldo);
     marco.focus();
   });
 }
