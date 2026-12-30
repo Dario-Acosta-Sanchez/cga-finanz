@@ -180,9 +180,18 @@ $('#lWa').href = wa(CONFIG.mensajeWa);
 
 // Fechas de la oferta
 {
-  const hoy = new Date().toISOString().slice(0, 10), av = $('#aviso');
+  const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }), av = $('#aviso');
   if (hoy < CONFIG.inicio) { av.textContent = 'La oferta empieza el 15 de diciembre. ¡Resérvala ya!'; av.hidden = false; }
-  else if (hoy > CONFIG.fin) { av.textContent = 'Esta oferta terminó el 15 de enero. Pregúntanos por las condiciones actuales.'; av.hidden = false; }
+  else if (hoy > CONFIG.fin) { // la página se cierra sola: sin descuentos ni formulario
+    document.querySelectorAll('.nieve,.estrella,.pack,.cond,.cta,#pedir').forEach(e => e.remove());
+    $('.tag').textContent = 'OFERTA TERMINADA';
+    $('h1').textContent = 'El Pack Navidad terminó el 15 de enero';
+    $('.sub').textContent = 'Seguimos llevando contabilidad, revisando facturas y haciendo páginas web. Pregúntanos por las condiciones de ahora.';
+    $('footer').firstChild.remove();
+    $('#lWa').href = wa('Hola, vi vuestra oferta de Navidad. ¿Qué condiciones tenéis ahora?');
+    document.title = 'Oferta terminada · CGA Finanz';
+    document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex">');
+  }
 }
 
 function enviar(datos) {
@@ -193,7 +202,7 @@ function enviar(datos) {
 enviar({ tipo: 'visita' });
 document.addEventListener('click', e => { const a = e.target.closest('[data-clic]'); if (a) enviar({ tipo: 'clic', destino: 'navidad: ' + a.dataset.clic }); });
 
-$('#frm').addEventListener('submit', async e => {
+$('#frm')?.addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, err = $('#err');
   err.textContent = '';
